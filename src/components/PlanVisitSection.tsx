@@ -20,7 +20,7 @@ import {
 
 const ENQUIRY_WEBHOOK_URL =
   process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ||
-  "https://automate.nirosha.org/webhook/muppro";
+  "https://automate.nirosha.org/webhook/muppra";
 
 const VISIT_PURPOSES = [
   "AC Cottage Weekend Stay",
