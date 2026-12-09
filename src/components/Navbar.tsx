@@ -14,19 +14,33 @@ export function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 48);
 
-      const scrollPos = window.scrollY + 140;
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(NAV_ITEMS[i].id);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveId(NAV_ITEMS[i].id);
-          break;
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (reachedBottom) {
+        setActiveId(NAV_ITEMS[NAV_ITEMS.length - 1].id);
+        return;
+      }
+
+      const activationY = Math.min(240, window.innerHeight * 0.35);
+      let currentId = NAV_ITEMS[0].id;
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= activationY) {
+          currentId = item.id;
         }
       }
+      setActiveId(currentId);
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -41,7 +55,10 @@ export function Navbar() {
     const id = href.replace("#", "");
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const headerOffset = id === "home" ? 0 : 82;
+      const top =
+        target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
   };
 

@@ -2,13 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Compass, ChevronLeft, ChevronRight } from "lucide-react";
+import { Compass, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { getGsap } from "@/lib/gsap";
-import { EXPERIENCES } from "@/data/retreat";
+import { EnquiryPreset, EXPERIENCES } from "@/data/retreat";
 
 const MOBILE_SLIDES = [...EXPERIENCES, EXPERIENCES[0]];
 
-export function ExperiencesSection() {
+interface ExperiencesSectionProps {
+  onEnquirePreset?: (preset: EnquiryPreset) => void;
+}
+
+export function ExperiencesSection({
+  onEnquirePreset,
+}: ExperiencesSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinWrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -160,32 +166,47 @@ export function ExperiencesSection() {
     <section
       id="experiences"
       ref={sectionRef}
-      className="relative overflow-hidden bg-sage/35 text-ink"
+      className="relative scroll-mt-20 overflow-hidden bg-sage/35 text-ink"
     >
       {/* Desktop Pinned Container */}
       <div
         ref={pinWrapperRef}
-        className="mx-auto flex max-w-7xl flex-col justify-center px-5 py-16 sm:px-8 lg:min-h-screen lg:px-12 lg:py-16"
+        className="mx-auto flex max-w-7xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[88vh] lg:px-12 lg:py-16"
       >
         {/* Header Row */}
         <div className="mb-8 flex flex-col justify-between gap-6 border-b border-ink/12 pb-6 sm:mb-10 sm:pb-8 lg:mb-12 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-clay">
               <Compass className="h-3.5 w-3.5" />
-              <span>Experiences &amp; Slow Rhythms</span>
+              <span>Retreat Experiences &amp; Slow Living</span>
             </div>
             <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.08] text-forest sm:text-5xl">
-              Mornings shaped by earth,{" "}
-              <span className="italic text-olive">trees, and open skies.</span>
+              Traditional wellness,{" "}
+              <span className="italic text-clay">
+                nature &amp; unhurried living.
+              </span>
             </h2>
           </div>
 
           <div className="max-w-sm space-y-3">
             <p className="text-sm leading-relaxed text-ink-secondary">
-              Explore 25 acres of morning birdwatching, 100+ indigenous
-              Tharparkar cows, meditation halls, optional 2-to-5-day relaxation
-              sessions, and sunset hill views.
+              Ayurvedic relaxation sessions on enquiry, our 100+ cow Goshala,
+              flat 25-acre garden walks, restful cottages, Pathyam food, and
+              calm family gathering spaces.
             </p>
+            <button
+              type="button"
+              onClick={() =>
+                onEnquirePreset?.({
+                  enquiryType: "Ayurvedic Wellness Stay",
+                  sourceLabel: "Experiences — Ayurvedic Sessions",
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest underline decoration-clay/50 underline-offset-4 transition-colors hover:text-clay"
+            >
+              <span>Enquire About Ayurvedic Sessions</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
             {/* Desktop Scroll Progress Hairline */}
             <div className="hidden items-center gap-3 lg:flex">
               <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-ink-secondary">
@@ -232,40 +253,53 @@ export function ExperiencesSection() {
               }`}
               style={{ transform: `translateX(-${mobileSlide * 100}%)` }}
             >
-              {MOBILE_SLIDES.map((exp, idx) => (
-                <div key={`${exp.id}-m-${idx}`} className="w-full shrink-0">
-                  <article className="mx-auto flex max-w-md flex-col justify-between border border-ink/10 bg-ivory p-4 sm:p-5">
-                    <div>
-                      <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-sage/30">
-                        <Image
-                          src={exp.image}
-                          alt={exp.alt}
-                          fill
-                          sizes="(max-width: 640px) 92vw, 448px"
-                          className="object-cover"
-                        />
+              {MOBILE_SLIDES.map((exp, idx) => {
+                const isClone = idx === EXPERIENCES.length;
+                return (
+                  <div
+                    key={`${exp.id}-m-${idx}`}
+                    aria-hidden={isClone || undefined}
+                    className="w-full shrink-0"
+                  >
+                    <article className="mx-auto flex max-w-md flex-col justify-between border border-ink/10 bg-ivory p-4 sm:p-5">
+                      <div>
+                        <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-sage/30">
+                          <Image
+                            src={exp.image}
+                            alt={exp.alt}
+                            fill
+                            sizes="(max-width: 640px) 92vw, 448px"
+                            className="object-cover"
+                          />
+                        </div>
+
+                        <div className="mt-4 flex items-baseline justify-between gap-3">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-clay">
+                            {exp.tag}
+                          </span>
+                          <span className="font-serif text-xl italic text-ink/40">
+                            {exp.number}
+                          </span>
+                        </div>
+
+                        {isClone ? (
+                          <p className="mt-1.5 font-serif text-2xl font-normal text-forest">
+                            {exp.title}
+                          </p>
+                        ) : (
+                          <h3 className="mt-1.5 font-serif text-2xl font-normal text-forest">
+                            {exp.title}
+                          </h3>
+                        )}
+
+                        <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                          {exp.description}
+                        </p>
                       </div>
-
-                      <div className="mt-4 flex items-baseline justify-between gap-3">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-clay">
-                          {exp.tag}
-                        </span>
-                        <span className="font-serif text-xl italic text-ink/40">
-                          {exp.number}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-1.5 font-serif text-2xl font-normal text-forest">
-                        {exp.title}
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                        {exp.description}
-                      </p>
-                    </div>
-                  </article>
-                </div>
-              ))}
+                    </article>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

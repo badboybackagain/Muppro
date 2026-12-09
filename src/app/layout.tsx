@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
-import { getSiteUrl } from "@/lib/site-url";
+import { requireProductionSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -18,40 +18,41 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = getSiteUrl();
+const siteUrl = requireProductionSiteUrl();
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
-    default: "MUPPRA Nature Retreat & Holiday Stay | Peaceful Getaway in Bhukum, Pune",
+    default:
+      "MUPPRA Nature Retreat | Ayurvedic Wellness & Nature Stay Near Pune",
     template: "%s | MUPPRA Nature Retreat",
   },
   description:
-    "Escape the city to MUPPRA's peaceful 25-acre nature retreat in Khatpewadi, Bhukum near Pune. Hill-view AC cottages, Pathyam Satvik farm-to-table dining, 100+ Tharparkar cow Gaushala, morning birdwatching, and 2–5 day digital-detox stays 20–30 minutes from Chandni Chowk.",
+    "Discover MUPPRA, a peaceful, family-oriented Ayurvedic wellness and nature retreat in Bhukum near Pune—offering quiet AC cottages, Ayurvedic wellness experiences, a 100+ cow Goshala, Pathyam vegetarian food, and serene natural surroundings.",
   keywords: [
-    "nature retreat near Pune",
-    "weekend getaway near Pune",
-    "peaceful holiday stay Pune",
-    "farm stay near Pune",
-    "Bhukum nature stay",
-    "Mulshi road retreat",
-    "MUPPRA retreat",
-    "family getaway Pune",
+    "Ayurvedic wellness retreat near Pune",
+    "Family wellness retreat near Pune",
+    "Peaceful nature stay Bhukum",
+    "Ayurvedic rejuvenation stay near Pune",
+    "Relaxation stay near Pune",
+    "Goshala experience near Pune",
+    "Wellness retreat for parents near Pune",
+    "Pathyam Satvik dining Bhukum",
   ],
   ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
   openGraph: {
     type: "website",
     locale: "en_IN",
-    ...(siteUrl ? { url: siteUrl } : {}),
-    siteName: "MUPPRA Nature Retreat",
-    title: "MUPPRA — Escape the Ordinary. Reconnect with Nature.",
+    ...(siteUrl ? { url: `${siteUrl}/` } : {}),
+    siteName: "MUPPRA Ayurvedic Wellness & Nature Retreat",
+    title: "MUPPRA — A Peaceful Retreat for Every Generation.",
     description:
-      "A tranquil nature retreat and holiday stay tucked into Bhukum's green foothills near Pune. Thoughtful stays, unhurried outdoor walks, farm-fresh Sattvik food, and quiet time with family and friends.",
+      "A calm, family-oriented Ayurvedic wellness and nature retreat in Bhukum, Pune—featuring peaceful cottages, traditional wellness sessions, a 100+ cow Goshala, and Pathyam vegetarian dining.",
     ...(siteUrl
       ? {
           images: [
             {
-              url: "/images/hero-bhukum.webp",
+              url: `${siteUrl}/images/hero-bhukum.webp`,
               width: 1376,
               height: 768,
               alt: "MUPPRA Nature Retreat cottages and lush green lawns in Bhukum, Pune",
@@ -62,10 +63,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MUPPRA Nature Retreat & Holiday Stay | Bhukum, Pune",
+    title: "MUPPRA | Ayurvedic Wellness & Nature Retreat Near Pune",
     description:
-      "A peaceful nature retreat and weekend getaway in Bhukum, Pune. Slow mornings, greenery, and wholesome traditional dining.",
-    ...(siteUrl ? { images: ["/images/hero-bhukum.webp"] } : {}),
+      "Peaceful accommodation, Ayurvedic wellness experiences, Goshala stillness, and Pathyam vegetarian food in Bhukum near Pune.",
+    ...(siteUrl ? { images: [`${siteUrl}/images/hero-bhukum.webp`] } : {}),
   },
   robots: {
     index: true,

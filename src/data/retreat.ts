@@ -6,13 +6,15 @@ export interface NavItem {
 
 export interface StayFormat {
   id: string;
+  shortLabel: string;
   title: string;
   subtitle: string;
   duration: string;
   idealFor: string;
   description: string;
   highlights: string[];
-  enquiryNote: string;
+  defaultPlanningFor: string;
+  defaultEnquiryType: string;
 }
 
 export interface ExperienceItem {
@@ -20,10 +22,10 @@ export interface ExperienceItem {
   number: string;
   title: string;
   tag: string;
+  timeOfDay: string;
   description: string;
   image: string;
   alt: string;
-  timeOfDay: string;
 }
 
 export interface GalleryItem {
@@ -38,14 +40,27 @@ export interface GalleryItem {
   videoSrc?: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface EnquiryPreset {
+  planningFor?: string;
+  enquiryType?: string;
+  sourceLabel?: string;
+}
+
 export const RETREAT_BRAND = {
   name: "MUPPRA",
-  tagline: "Nature Retreat & Holiday Stay",
-  locationLabel: "Khatpewadi, Bhukum · Pune",
+  tagline: "Ayurvedic Wellness & Nature Retreat",
+  heroEyebrow: "Nature · Ayurveda · Peaceful Living",
+  locationLabel: "Khatpewadi, Bhukum · Near Pune",
   logo: "/images/muppra-logo.webp",
   emblem: "/images/muppra-emblem.webp",
   hospitalWebsiteUrl: "https://muppra.com/",
-  hospitalLabel: "MUPPRA Ayurvedic Hospital & Clinics",
+  hospitalLabel: "MUPPRA Kerala Ayurvedic Hospital & Clinics",
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -58,11 +73,11 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 /**
- * Verified contact & location details sourced from muppra.com/contact/,
+ * Verified contact & location details sourced from muppra.com,
  * MUPPRA's social channels, and the Bhukum campus directory.
  */
 export const RETREAT_CONTACT = {
-  propertyName: "MUPPRA Nature Retreat Campus, Bhukum",
+  propertyName: "MUPPRA Ayurvedic Wellness & Nature Retreat, Bhukum",
   addressLines: [
     "Off Bharat Petroleum Petrol Pump, near Pathyam Ayurvedic Restaurant,",
     "Khatpewadi, Bhukum, Pune, Maharashtra 412115",
@@ -79,7 +94,7 @@ export const RETREAT_CONTACT = {
   },
   whatsappNumber: "919404992255",
   defaultWhatsappMessage:
-    "Hello Team MUPPRA, I would like to enquire about a peaceful holiday stay / weekend retreat at your 25-acre Bhukum campus (cottages, meals, and availability).",
+    "Hello Team MUPPRA, I would like to enquire about a peaceful wellness and nature retreat stay at your Bhukum campus (for senior parents / family). Could you share stay availability, dining details, and wellness session options?",
   email: "contact@muppra.com",
   facebookUrl: "https://www.facebook.com/muppra/",
   instagramUrl: "https://www.instagram.com/muppra_kerala_ayurvedic/",
@@ -101,25 +116,25 @@ export function buildWhatsAppUrl(customMessage?: string): string {
 }
 
 /**
- * Visual asset registry combining verified enhanced on-site Bhukum campus
- * photography & reels with atmospheric hero/dining/farm previews where on-site
- * photos were not yet supplied.
+ * Visual asset registry prioritizing authentic MUPPRA Bhukum property photography
+ * and compressed on-campus video reels alongside select atmospheric retreat imagery.
  */
 export const RETREAT_IMAGES = {
-  isPreviewPlaceholder: true,
-  previewDisclosure:
-    "Featuring authentic photography & compressed campus reels from MUPPRA Bhukum alongside select curated dining and retreat previews.",
   hero: {
     src: "/images/hero-bhukum.webp",
     alt: "Lush green lawn, red-brick Mangalore-tiled cottages, black garden lamps, and palm trees with Bhukum hills in the background",
   },
   aboutCourtyard: {
     src: "/images/real-cottage-walkway.webp",
-    alt: "Shaded stone walkway beside red-brick Mangalore-tiled cottages, green lawns, and flowering frangipani trees at MUPPRA Bhukum",
+    alt: "Level shaded stone walkway beside red-brick Mangalore-tiled cottages, green lawns, and flowering trees at MUPPRA Bhukum",
   },
   aboutCanopy: {
     src: "/images/real-pavilion-trees.webp",
     alt: "Tree-framed red-brick Kerala-style pavilion with terracotta planters and tiled roof at the Bhukum campus",
+  },
+  seniorParents: {
+    src: "/images/real-gathering-hall.webp",
+    alt: "Guests seated peacefully inside MUPPRA Bhukum's warm red-brick and carved teakwood lounge with floral Pookkalam",
   },
   stayInterior: {
     src: "/images/real-cottage-lawns.webp",
@@ -127,15 +142,15 @@ export const RETREAT_IMAGES = {
   },
   stayVeranda: {
     src: "/images/real-teak-lounge.webp",
-    alt: "Carved Kerala teakwood doors, coffered ceiling, traditional artwork, and warm wooden seating inside MUPPRA Bhukum",
+    alt: "Carved Kerala teakwood doors, coffered ceiling, traditional artwork, and quiet wooden seating inside MUPPRA Bhukum",
   },
   diningSattvik: {
     src: "/images/dining-sattvik.webp",
-    alt: "Farm-to-table traditional vegetarian Satvik thali prepared with organic vegetables, warm rotis, and A2 buttermilk",
+    alt: "Traditional wholesome vegetarian Satvik thali prepared with fresh vegetables, warm rotis, and A2 buttermilk",
   },
   diningGarden: {
     src: "/images/real-dining-hall.webp",
-    alt: "Pathyam brick-and-wood dining hall with large windows overlooking the green Bhukum hills",
+    alt: "Pathyam brick-and-wood dining hall with large sunlit windows overlooking the green Bhukum hills",
   },
   hillsPanorama: {
     src: "/images/gallery-hills.webp",
@@ -143,115 +158,156 @@ export const RETREAT_IMAGES = {
   },
 };
 
+export const SENIOR_RETREAT_OFFERINGS = [
+  {
+    title: "Peaceful Short-Term Stays",
+    detail: "Quiet cottages and restful rooms for unhurried breaks.",
+  },
+  {
+    title: "Calm Natural Surroundings",
+    detail: "25–27 acres of open lawns, trees, birdsong, and hillside air.",
+  },
+  {
+    title: "Ayurvedic Wellness Sessions",
+    detail: "Optional traditional therapies arranged on availability & suitability.",
+  },
+  {
+    title: "Yoga & Meditation Spaces",
+    detail: "Serene halls and shaded open spaces for morning stillness.",
+  },
+  {
+    title: "Wholesome Traditional Meals",
+    detail: "Fresh vegetarian Satvik dining at Pathyam (confirm inclusions).",
+  },
+  {
+    title: "Goshala Visits & Gentle Walks",
+    detail: "Level garden paths and quiet mornings near 100+ indigenous cows.",
+  },
+];
+
 export const STAY_FORMATS: StayFormat[] = [
   {
-    id: "cottage-staycation",
-    title: "Hill-View Cottages & Balcony Rooms",
-    subtitle: "Air-Conditioned Stays Overlooking Greenery",
-    duration: "Weekend or Custom Nights",
-    idealFor: "Couples, families & peaceful staycations",
+    id: "senior-citizen-stay",
+    shortLabel: "Peaceful",
+    title: "Quiet Wellness & Relaxation Stays",
+    subtitle: "Unhurried Residential Retreats Close to Nature",
+    duration: "Short-Term or Extended Stay",
+    idealFor: "Guests seeking calm, comfort & traditional rhythm",
     description:
-      "Set amidst the 25–27 acre green campus in Bhukum, guests stay in charming red-brick & wooden air-conditioned cottages and spotless rooms with private balconies overlooking manicured lawns, hills, and herb plantations.",
+      "Clean, air-conditioned rooms in a serene, alcohol-free campus with flat garden paths, Pathyam vegetarian meals, and optional Ayurvedic wellness sessions—tailored around each guest's own comfort and preference.",
     highlights: [
-      "Air-conditioned cottages & single, twin, or triple occupancy rooms",
-      "Private balconies & stone pathways lined with manicured lawns",
-      "Group accommodation options also available on request",
-      "Peaceful, alcohol-free & party-free environment focused on rest",
+      "Quiet cottages and rooms away from noisy crowds",
+      "Level paved garden walkways beside lush green lawns",
+      "Access to Pathyam vegetarian dining & Goshala visits",
+      "Confirm room steps, bathroom & access needs with our desk",
     ],
-    enquiryNote:
-      "Please confirm directly with our Bhukum desk via +91 91756 92255 or +91 91757 92255 whether your room tariff includes meals and relaxation sessions.",
+    defaultPlanningFor: "My Parents",
+    defaultEnquiryType: "Senior Citizen Relaxation Stay",
   },
   {
-    id: "family-getaway",
-    title: "Family Staycation & Day Outing",
-    subtitle: "Unhurried Time Together Near Pune",
-    duration: "Day Visit or Weekend (Fri – Sun)",
-    idealFor: "Families with elders & children",
+    id: "family-wellness-retreat",
+    shortLabel: "Family",
+    title: "Family Wellness & Nature Retreats",
+    subtitle: "Comfortable Cottages & Rooms for Meaningful Time Together",
+    duration: "Weekend or Custom Stay",
+    idealFor: "Families seeking quality time & natural calm",
     description:
-      "Just 20–30 minutes from Chandni Chowk, families gather for level lamp-lit garden walks ideal for senior citizens, morning birdwatching, visits to the 100+ indigenous Tharparkar cow Gaushala, and sunset Satvik thalis at Pathyam.",
+      "Set across 25–27 green acres 20–30 minutes from Chandni Chowk, red-brick cottages and single, twin, or triple balcony rooms offer families warm shared spaces overlooking lawns and hills.",
     highlights: [
-      "20–30 minute drive from Chandni Chowk along Mulshi Road",
-      "Flat, senior-friendly paved garden walkways beside lush lawns",
-      "Gaushala visits with 100+ indigenous Tharparkar cows & A2 dairy",
-      "Fresh vegetarian Satvik meals at on-campus Pathyam restaurant",
+      "AC cottages & single, twin, or triple room options",
+      "Carved-teak lounges and lamp-lit evening walkways",
+      "Campus Goshala with 100+ indigenous cows & A2 dairy",
+      "Peaceful, alcohol-free & family-friendly atmosphere",
     ],
-    enquiryNote:
-      "Confirm weekend cottage availability and family meal inclusions directly with our Bhukum desk before arrival.",
+    defaultPlanningFor: "My Family",
+    defaultEnquiryType: "Family Wellness Retreat",
   },
   {
-    id: "rejuvenation-pause",
-    title: "Preventive Rejuvenation & Digital Detox",
-    subtitle: "2-to-5-Day Stress-Relief Pause",
-    duration: "2 to 5 Nights · No Diagnosis Needed",
-    idealFor: "Healthy guests seeking deep rest",
+    id: "ayurvedic-rejuvenation-stay",
+    shortLabel: "Ayurveda",
+    title: "Ayurvedic Wellness & Rejuvenation Stay",
+    subtitle: "Gentle Mindful Living Rooted in MUPPRA's Heritage",
+    duration: "2 to 5 Nights · On Enquiry",
+    idealFor: "Guests seeking restorative rest & traditional wellness",
     description:
-      "Designed for healthy holidaymakers looking to unplug from screens. Combine serene wooden lounges, quiet nature walks, and meditation halls with optional short stress-relief sessions such as Abhyangam or Shirodhara—no medical condition required.",
+      "Backed by MUPPRA's Ayurvedic hospital heritage on muppra.com, enquire about pairing peaceful cottage stays with traditional relaxation sessions, meditation spaces, and balanced Pathyam meals.",
     highlights: [
-      "Short 2-to-5-day preventive stress-relief and relaxation stays",
-      "Optional Abhyangam & Shirodhara relaxation sessions on campus",
-      "Dedicated meditation halls and quiet early-morning trails",
-      "Digital-detox pace: no loud music, swimming pools, or alcohol",
+      "Enquire about traditional Abhyangam or Shirodhara sessions",
+      "Dedicated quiet meditation & breathwork spaces",
+      "Wholesome Pathyam vegetarian food on campus",
+      "Clinical hospital care & doctors remain on muppra.com",
     ],
-    enquiryNote:
-      "Call our Bhukum hospitality lines to customize a 2-to-5-day stay with meals and relaxation sessions.",
+    defaultPlanningFor: "Myself",
+    defaultEnquiryType: "Ayurvedic Wellness Stay",
   },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: "nature-walks",
+    id: "ayurvedic-wellness",
     number: "01",
-    title: "25-Acre Trails & Garden Paths",
-    tag: "Outdoors · Campus Walkways",
+    title: "Ayurvedic Wellness & Relaxation",
+    tag: "Ayurvedic Heritage · Enquire on Availability",
+    timeOfDay: "Scheduled Sessions",
+    description:
+      "Explore traditional Ayurvedic relaxation sessions such as Abhyangam or Shirodhara alongside calm rest—subject to availability and individual suitability.",
+    image: "/images/exp-yoga-pavilion.webp",
+    alt: "Open-air timber and stone wellness pavilion surrounded by lush green foliage at Bhukum",
+  },
+  {
+    id: "goshala-experience",
+    number: "02",
+    title: "Goshala & Indigenous Cows",
+    tag: "Traditional Life · Calm Farm Presence",
+    timeOfDay: "Morning & Afternoon",
+    description:
+      "Visit our serene campus Goshala with 100+ indigenous Tharparkar & Gir cows, stroll past organic vegetable plots, and pick up pure A2 ghee.",
+    image: "/images/real-gaushala-cow.webp",
+    alt: "Indigenous calf and cows resting peacefully inside the MUPPRA Bhukum Goshala",
+  },
+  {
+    id: "nature-relaxation",
+    number: "03",
+    title: "25-Acre Nature Trails & Stillness",
+    tag: "Outdoors · Gentle Walks",
     timeOfDay: "Early Morning",
     description:
-      "Stroll along sunlit, flowering walkways and manicured lawns across the 25–27 acre Bhukum campus. Guests love the crisp morning breeze, birdwatching, and peaceful green surroundings far from city horns.",
+      "Walk at your own pace along sunlit, level garden paths framed by mature trees and crisp Bhukum morning air far from city noise.",
     image: "/images/real-garden-path.webp",
     alt: "Sunlit campus garden walkway framed by flowering bushes, mature trees, and lamp posts at MUPPRA Bhukum",
   },
   {
-    id: "farm-sanctuary",
-    number: "02",
-    title: "100+ Tharparkar Cow Gaushala",
-    tag: "Farm Life · Pure A2 Dairy",
-    timeOfDay: "Morning & Afternoon",
-    description:
-      "Visit the campus Gaushala home to over 100 indigenous Tharparkar & Gir cows, explore organic vegetable gardens, and pick up fresh A2 ghee and dairy products near the entrance.",
-    image: "/images/real-gaushala-cow.webp",
-    alt: "Indigenous calf and cows resting peacefully inside the Bhukum campus Gaushala",
-  },
-  {
-    id: "yoga-stillness",
-    number: "03",
-    title: "Yoga, Meditation & Rejuvenation",
-    tag: "Preventive Wellness · 2–5 Days",
-    timeOfDay: "Morning & Dusk",
-    description:
-      "Unwind in serene meditation halls and open-air yoga spaces, or book short 2-to-5-day stress-relief sessions like Abhyangam and Shirodhara—created for healthy travellers seeking pure relaxation.",
-    image: "/images/exp-yoga-pavilion.webp",
-    alt: "Open-air timber and stone meditation and yoga pavilion surrounded by lush green foliage",
-  },
-  {
-    id: "kerala-hospitality",
+    id: "peaceful-accommodation",
     number: "04",
-    title: "Traditional Warmth & Quiet Lounges",
-    tag: "Slow Living · Heritage Spaces",
-    timeOfDay: "All Day",
+    title: "Quiet Cottages & Restful Spaces",
+    tag: "Accommodation · Serene Comfort",
+    timeOfDay: "Day & Night",
     description:
-      "Gather in warm red-brick and carved-teak lounges lit by traditional brass Nilavilakku lamps and floral Pookkalam—an intentionally calm, alcohol-free sanctuary built for families and senior citizens.",
-    image: "/images/real-pookkalam-lamp.webp",
-    alt: "Traditional lit Kerala brass Nilavilakku lamp and floral Pookkalam inside the brick-and-wood lounge at MUPPRA Bhukum",
+      "Unwind in clean red-brick Mangalore-tiled AC cottages and balcony rooms overlooking lawns. Speak with our desk to confirm accessibility needs.",
+    image: "/images/real-cottage-lawns.webp",
+    alt: "Red-brick and Mangalore-tiled cottages beside manicured lawns and lamp-lit stone paths at MUPPRA Bhukum",
   },
   {
-    id: "sahyadri-dusk",
+    id: "traditional-living",
     number: "05",
-    title: "Bhukum Sunset Views & Breeze",
-    tag: "Evenings · Pathyam Horizon",
-    timeOfDay: "Golden Hour",
+    title: "Traditional Pathyam Meals",
+    tag: "Food & Dining · Balanced Nourishment",
+    timeOfDay: "Breakfast, Lunch & Dinner",
     description:
-      "As cool evening breezes sweep across Khatpewadi, watch golden sunsets settle behind the western hills from the campus lawns and Pathyam restaurant terrace before an unhurried dinner.",
-    image: "/images/gallery-hills.webp",
-    alt: "Golden hour sunset mist over green Bhukum hills and quiet valley landscape",
+      "Dine inside the sunlit brick-and-wood Pathyam Ayurvedic Restaurant on wholesome vegetarian meals crafted with campus produce and A2 dairy.",
+    image: "/images/real-dining-hall.webp",
+    alt: "Pathyam brick-and-wood dining hall with large sunlit windows overlooking green hills",
+  },
+  {
+    id: "family-wellness",
+    number: "06",
+    title: "Family Gathering Lounges",
+    tag: "Family Time · Culturally Rooted",
+    timeOfDay: "Evenings",
+    description:
+      "Share unhurried conversations in carved teakwood halls lit by brass Nilavilakku lamps and floral Pookkalam—crafted for warm family connection.",
+    image: "/images/real-gathering-hall.webp",
+    alt: "Families relaxing together in the traditional brick-and-teak gathering lounge with floral Pookkalam at MUPPRA Bhukum",
   },
 ];
 
@@ -259,22 +315,22 @@ export const DINING_HIGHLIGHTS = [
   {
     title: "Pathyam Ayurvedic Restaurant",
     detail:
-      "On-campus vegetarian restaurant led by Ayurvedic chefs, welcoming both residential guests and Pune weekend day-trippers.",
+      "On-campus vegetarian kitchen rooted in Ayurvedic traditions for stay guests and visiting families.",
   },
   {
     title: "On-Site Organic Vegetables",
     detail:
-      "Fresh seasonal produce grown right on the 25-acre campus farm using natural organic manure and sustainable methods.",
+      "Seasonal produce grown right on our 25-acre Bhukum farm using natural organic methods.",
   },
   {
-    title: "Fresh A2 Cow Dairy & Ghee",
+    title: "Pure A2 Cow Dairy & Ghee",
     detail:
-      "Traditional recipes enriched with fresh milk, curd, buttermilk, and pure A2 ghee from the campus's 100+ Tharparkar cows.",
+      "Fresh milk, curd, buttermilk, and A2 ghee from the campus's 100+ Tharparkar cows.",
   },
   {
-    title: "Satvik Thalis & Sunset Views",
+    title: "Warm Satvik Thalis",
     detail:
-      "Wholesome, lightly spiced traditional meals served indoors or in breezy outdoor garden seating overlooking the evening sky.",
+      "Lightly spiced vegetarian meals served in a calm dining hall (confirm tariff inclusions).",
   },
 ];
 
@@ -306,7 +362,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Flowering Garden Pathway",
     category: "Surroundings",
     caption:
-      "Lush flowering hedges and lamp posts leading guests into the retreat.",
+      "Level, sunlit flowering walkways ideal for morning and evening strolls.",
     image: "/images/real-garden-path.webp",
     alt: "Sunlit garden walkway with flowering yellow bushes and black lamp posts",
     aspect: "landscape",
@@ -314,10 +370,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g-video-cottages",
-    title: "Campus Tour: Cottages & Inauguration Reel",
+    title: "Campus Tour: Cottages & Courtyard Reel",
     category: "Videos",
     caption:
-      "Walk through our wooden cottages, outdoor patio seating, and brick cottage pathways in Bhukum.",
+      "Walk through our wooden cottages, outdoor veranda seating, and brick cottage pathways in Bhukum.",
     image: "/images/reel-cottages-poster.webp",
     alt: "Wooden cottage with tiled roof and outdoor seating deck at MUPPRA Bhukum",
     aspect: "portrait",
@@ -329,7 +385,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Campus Tour: Bamboo Walk & Dining Hall",
     category: "Videos",
     caption:
-      "Explore the bamboo-lined pathways, fresh herbal atmosphere, and spacious brick-and-wood dining hall.",
+      "Explore bamboo-lined pathways, fresh green open spaces, and the brick-and-wood dining hall.",
     image: "/images/reel-campus-poster.webp",
     alt: "Bamboo-lined sunlit garden pathway inside the Bhukum campus",
     aspect: "portrait",
@@ -341,9 +397,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Peaceful Stays for Senior Citizens",
     category: "Videos",
     caption:
-      "Evening strolls along flat garden paths, cottage veranda tea, and attentive hospitality for elders.",
+      "Unrushed evening walks along level lamp-lit garden paths and tranquil campus hospitality for parents & elders.",
     image: "/images/reel-senior-poster.webp",
-    alt: "Senior couple walking happily along the lamp-lit brick cottage pathway at sunset",
+    alt: "Senior parents walking happily along the lamp-lit brick cottage pathway at sunset",
     aspect: "portrait",
     spanClass: "md:col-span-4 md:row-span-2",
     videoSrc: "/videos/bhukum-senior-retreat.mp4",
@@ -353,7 +409,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Pathyam Satvik Thali",
     category: "Dining",
     caption:
-      "Organic campus-grown vegetables, warm rotis, dal, pure A2 ghee, and buttermilk.",
+      "Nourishing traditional Indian vegetarian meals served alongside farm-fresh A2 buttermilk.",
     image: "/images/dining-sattvik.webp",
     alt: "Traditional Indian vegetarian Satvik thali served on brass tableware",
     aspect: "landscape",
@@ -397,7 +453,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Marigold-Adorned Entrance",
     category: "Surroundings",
     caption:
-      "Warm brick archways and Mangalore-tiled eaves welcoming guests to Bhukum.",
+      "Warm brick archways and Mangalore-tiled eaves welcoming families to Bhukum.",
     image: "/images/real-entrance-lamp.webp",
     alt: "Brick entrance archway adorned with marigold garlands under tiled roof",
     aspect: "portrait",
@@ -408,7 +464,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Nilavilakku & Floral Pookkalam",
     category: "Experiences",
     caption:
-      "Warm traditional welcome inside our high-ceiling brick and timber gathering hall.",
+      "Traditional Kerala welcome inside our high-ceiling brick and timber gathering hall.",
     image: "/images/real-pookkalam-lamp.webp",
     alt: "Brass Nilavilakku lamp garlanded with jasmine over a floral Pookkalam",
     aspect: "portrait",
@@ -416,12 +472,12 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g-gathering-hall",
-    title: "Family Gathering Lounge",
+    title: "Multi-Generational Family Lounge",
     category: "Experiences",
     caption:
-      "Unhurried indoor gathering hall with traditional artwork and teak armchairs.",
+      "Unhurried indoor gathering hall with traditional artwork, teak armchairs, and space for families.",
     image: "/images/real-gathering-hall.webp",
-    alt: "Spacious brick-and-wood lounge with floral Pookkalam and families relaxing",
+    alt: "Families seated comfortably inside the spacious brick-and-wood lounge with floral Pookkalam",
     aspect: "portrait",
     spanClass: "md:col-span-3 md:row-span-2",
   },
@@ -430,7 +486,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Hand-Carved Teak Desk",
     category: "Stay",
     caption:
-      "Intricate Kerala floral woodcarving at the main reception lounge.",
+      "Warm welcome and check-in at our traditional reception hall.",
     image: "/images/real-carved-reception.webp",
     alt: "Hand-carved wooden reception desk beneath MUPPRA brass wall signage",
     aspect: "portrait",
@@ -441,20 +497,20 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Dhanvantari Garden Courtyard",
     category: "Experiences",
     caption:
-      "Peaceful black-stone courtyard shrine shaded by mature campus trees.",
+      "Peaceful black-stone courtyard pavilion shaded by mature campus trees.",
     image: "/images/real-garden-shrine.webp",
     alt: "Black granite courtyard pavilion draped in marigold garlands surrounded by greenery",
     aspect: "portrait",
     spanClass: "md:col-span-3 md:row-span-2",
   },
   {
-    id: "g-rose-urli",
-    title: "Rose-Petal Brass Urli Welcome",
+    id: "g-gaushala",
+    title: "Campus Goshala Sanctuary",
     category: "Experiences",
     caption:
-      "Thoughtful hospitality touches greeting every guest on arrival.",
-    image: "/images/real-rose-urli.webp",
-    alt: "Hospitality desk featuring brass urli filled with fresh rose petals",
+      "Home to over 100 indigenous Tharparkar & Gir cows along the calm Bhukum campus.",
+    image: "/images/real-gaushala-cow.webp",
+    alt: "Indigenous calf and cows resting gently inside the MUPPRA Bhukum Goshala",
     aspect: "portrait",
     spanClass: "md:col-span-3 md:row-span-2",
   },
@@ -463,10 +519,105 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Bhukum Sunset Horizons",
     category: "Surroundings",
     caption:
-      "Cool breezes and western hill views just 20–30 minutes from Chandni Chowk.",
+      "Cool breezes and open western hill views just 20–30 minutes from Chandni Chowk.",
     image: "/images/gallery-hills.webp",
     alt: "Panoramic view of emerald Bhukum hills and morning valley mist",
     aspect: "landscape",
     spanClass: "md:col-span-12 md:row-span-2",
+  },
+];
+
+export const PLANNING_FOR_OPTIONS = [
+  "Myself",
+  "My Parents",
+  "My Grandparents",
+  "My Family",
+  "Other",
+] as const;
+
+export const ENQUIRY_TYPE_OPTIONS = [
+  "Senior Citizen Relaxation Stay",
+  "Ayurvedic Wellness Stay",
+  "Family Wellness Retreat",
+  "Short-Term Relaxation Stay",
+  "Nature and Goshala Experience",
+  "General Enquiry",
+] as const;
+
+export const STAY_DURATION_OPTIONS = [
+  "Day Visit",
+  "2–3 Days (Weekend)",
+  "4–5 Days",
+  "1 Week or Longer",
+  "Flexible / Discuss with Team",
+] as const;
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "faq-parents-stay",
+    question: "Can I arrange a short-term stay for my parents?",
+    answer:
+      "Yes. Many families arrange peaceful short-term stays at MUPPRA so elderly parents or grandparents can enjoy nature, traditional food, and relaxation at their own pace. Every stay is discussed beforehand with our team and guided by your parents' own comfort, preferences, and consent.",
+  },
+  {
+    id: "faq-senior-suitable",
+    question: "Is MUPPRA suitable for senior citizens?",
+    answer:
+      "Our Bhukum campus offers a calm, alcohol-free, noise-free atmosphere with greenery, level paved garden pathways, and comfortable rooms. Because every elder's comfort needs differ, we encourage families to speak with our Bhukum desk directly before booking—note that MUPPRA Retreat is a wellness & nature retreat, not a nursing home or assisted-living facility.",
+  },
+  {
+    id: "faq-parents-travelling",
+    question: "Can my parents stay while I am travelling?",
+    answer:
+      "Yes, when a short-term stay suits your parents' independence, daily comfort, and preference, you can enquire about arranging their stay while you travel. Please call +91 91756 92255 / +91 91757 92255 so our hospitality team can review dates, meal arrangements, and room proximity together with your family.",
+  },
+  {
+    id: "faq-ayurvedic-sessions",
+    question: "What Ayurvedic wellness sessions are available?",
+    answer:
+      "Depending on availability and individual suitability, visitors can enquire about traditional Kerala Ayurvedic relaxation experiences such as Abhyangam or Shirodhara alongside yoga and meditation spaces. For dedicated medical consultations or clinical Panchakarma programs, please visit our hospital portal at muppra.com.",
+  },
+  {
+    id: "faq-goshala",
+    question: "Can visitors experience the Goshala?",
+    answer:
+      "Yes. Our Bhukum campus hosts an on-site Goshala with over 100 indigenous Tharparkar & Gir cows. Guests can enjoy quiet visits during designated campus hours and enquire at the entrance counter about fresh A2 dairy and ghee—subject to daily campus routines and guidelines.",
+  },
+  {
+    id: "faq-meals",
+    question: "Are meals included in the stay?",
+    answer:
+      "On campus, Pathyam Ayurvedic Restaurant prepares wholesome vegetarian Satvik meals using organic campus produce and A2 dairy. Whether meals are bundled into your room tariff or billed separately depends on your chosen stay format—please confirm exact meal inclusions with our Bhukum desk.",
+  },
+  {
+    id: "faq-accommodation",
+    question: "What accommodation options are available?",
+    answer:
+      "Guests stay in clean air-conditioned red-brick cottages and balcony rooms overlooking green lawns and herb plantations, with single, twin, triple, and group room options subject to availability.",
+  },
+  {
+    id: "faq-mobility",
+    question:
+      "Are there facilities for guests with mobility requirements?",
+    answer:
+      "While our outdoor garden paths along the main cottages are flat and paved, individual cottages and room blocks vary in steps, thresholds, and bathroom layout. Please discuss any specific mobility, ground-floor, or bathroom support requirements with our team before confirming so we can honestly advise which room suits best.",
+  },
+  {
+    id: "faq-support",
+    question: "What guest support is available during the stay?",
+    answer:
+      "Our Bhukum reception and hospitality team are available on campus for day-to-day stay coordination, dining assistance, and wellness scheduling. Because we do not advertise 24/7 clinical nursing care or emergency medical supervision for leisure retreat stays, please confirm any specific support expectations with our desk beforehand.",
+  },
+  {
+    id: "faq-family-visit",
+    question: "Can families visit together?",
+    answer:
+      "Yes! Multi-generational families frequently visit together for day outings at Pathyam Ayurvedic Restaurant or weekend cottage stays away from crowded resorts—no loud music, parties, or alcohol.",
+  },
+  {
+    id: "faq-pricing",
+    question: "How can I enquire about availability and pricing?",
+    answer:
+      "Fill in the Stay Enquiry form below (which routes straight to our team) or speak directly with our Bhukum desk on +91 91756 92255 / +91 91757 92255 or WhatsApp +91 94049 92255. Our team will share current room tariffs, meal inclusions, and available wellness sessions.",
   },
 ];

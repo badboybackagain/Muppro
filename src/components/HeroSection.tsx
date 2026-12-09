@@ -2,11 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import { getGsap } from "@/lib/gsap";
-import { RETREAT_BRAND, RETREAT_IMAGES } from "@/data/retreat";
+import { EnquiryPreset, RETREAT_BRAND, RETREAT_IMAGES } from "@/data/retreat";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onEnquirePreset?: (preset: EnquiryPreset) => void;
+}
+
+export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
@@ -17,47 +21,38 @@ export function HeroSection() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Initial subtle curtain fade + hero typography & image entry
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
         if (curtainRef.current) {
           tl.to(curtainRef.current, {
             yPercent: -100,
-            duration: 0.95,
+            duration: 0.8,
             ease: "expo.inOut",
           });
         }
 
         tl.fromTo(
           ".hero-image-scale",
-          { scale: 1.12 },
-          { scale: 1.02, duration: 1.8, ease: "power2.out" },
-          "-=0.65"
-        )
-          .from(
-            ".hero-stagger",
-            {
-              y: 34,
-              opacity: 0,
-              duration: 0.95,
-              stagger: 0.12,
-            },
-            "-=1.25"
-          )
-          .from(
-            ".hero-scroll-cue",
-            {
-              opacity: 0,
-              y: 12,
-              duration: 0.7,
-            },
-            "-=0.5"
-          );
+          { scale: 1.06 },
+          { scale: 1.01, duration: 1.5, ease: "power2.out" },
+          "-=0.5"
+        ).fromTo(
+          ".hero-stagger",
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.08,
+            clearProps: "transform",
+          },
+          "-=1.05"
+        );
 
         // Gentle continuous scroll parallax on hero background
         if (bgRef.current && sectionRef.current) {
           gsap.to(bgRef.current, {
-            yPercent: 16,
+            yPercent: 14,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -122,61 +117,83 @@ export function HeroSection() {
           className="object-cover object-center"
         />
         {/* Layered cinematic scrim for crisp editorial contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/40 to-forest-deep/35" />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/75 via-forest-deep/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/50 to-forest-deep/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-forest-deep/80 via-forest-deep/30 to-transparent" />
       </div>
 
       {/* Hero Editorial Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-9 pt-24 sm:px-8 sm:pb-20 sm:pt-32 lg:px-12 lg:pb-24">
-        <div className="max-w-3xl">
-          <div className="hero-stagger mb-4 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest-deep/45 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-ivory/90 backdrop-blur-sm sm:mb-5 sm:px-4 sm:text-[11px] sm:tracking-[0.22em]">
-            <MapPin className="h-3.5 w-3.5 text-sage" />
-            <span>{RETREAT_BRAND.locationLabel}</span>
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-between px-5 pb-6 pt-[4.5rem] sm:px-8 sm:pb-10 sm:pt-24 lg:px-12 lg:pb-12 lg:pt-28">
+        <div className="my-auto -translate-y-3 max-w-2xl py-2 sm:translate-y-0 sm:py-8">
+          <div className="hero-stagger mb-3 inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-forest-deep/65 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-ivory backdrop-blur-sm sm:mb-4 sm:px-4 sm:tracking-[0.22em]">
+            <Sparkles className="h-3.5 w-3.5 text-sage" />
+            <span>{RETREAT_BRAND.heroEyebrow}</span>
           </div>
 
-          <h1 className="hero-stagger font-serif text-[2.6rem] font-normal leading-[1.05] tracking-tight text-ivory sm:text-6xl md:text-7xl lg:text-[5.25rem]">
-            Escape the Ordinary.
+          <h1 className="hero-stagger font-serif text-[2.45rem] font-normal leading-[1.04] tracking-tight text-ivory sm:text-6xl md:text-7xl lg:text-[4.85rem]">
+            A Peaceful Retreat
             <span className="mt-1 block font-serif italic text-sage">
-              Reconnect with Nature.
+              for Every Generation.
             </span>
           </h1>
 
-          <p className="hero-stagger mt-4 max-w-xl text-[15px] font-light leading-relaxed text-ivory/85 sm:mt-6 sm:text-lg">
-            Discover a peaceful 25-acre agro-wellness retreat at MUPPRA&apos;s
-            Bhukum campus in Pune—with hill-view cottages, morning birdwatching,
-            a 100+ cow Gaushala, and farm-to-table Satvik dining.
-          </p>
+          <ul className="hero-stagger mt-4 max-w-xl space-y-2.5 text-[15px] font-normal leading-relaxed text-ivory sm:mt-5 sm:text-[17px]">
+            <li className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
+              />
+              <span>
+                Nature, Ayurvedic traditions &amp; mindful living in Bhukum.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
+              />
+              <span>
+                A peaceful sanctuary for families, parents &amp; elders to unwind.
+              </span>
+            </li>
+          </ul>
 
-          <div className="hero-stagger mt-6 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
+          <div className="hero-stagger mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
             <a
               href="#plan-visit"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo("plan-visit");
+                if (onEnquirePreset) {
+                  onEnquirePreset({
+                    enquiryType: "Family Wellness Retreat",
+                    sourceLabel: "Hero — Plan Your Wellness Stay",
+                  });
+                } else {
+                  scrollTo("plan-visit");
+                }
               }}
-              className="group inline-flex items-center gap-2 rounded-full bg-ivory px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest transition-all duration-300 hover:bg-cream sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-xs sm:tracking-[0.18em]"
+              className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-ivory px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-all duration-300 hover:bg-cream sm:gap-2.5 sm:px-7 sm:py-3.5 sm:tracking-[0.17em]"
             >
-              Plan Your Stay
+              Plan Your Wellness Stay
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
 
             <a
-              href="#about"
+              href="#stay"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo("about");
+                scrollTo("stay");
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-ivory/40 bg-forest-deep/30 px-5 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-ivory backdrop-blur-sm transition-all duration-300 hover:border-ivory hover:bg-ivory/15 sm:px-7 sm:py-3.5 sm:text-xs sm:tracking-[0.18em]"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-ivory/45 bg-forest-deep/35 px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-ivory backdrop-blur-sm transition-all duration-300 hover:border-ivory hover:bg-ivory/15 sm:px-7 sm:py-3.5 sm:tracking-[0.17em]"
             >
-              Explore the Retreat
+              Explore Wellness Stays
             </a>
           </div>
         </div>
 
         {/* Minimal Scroll Indicator */}
-        <div className="hero-scroll-cue mt-8 flex items-center justify-between border-t border-ivory/15 pt-4 sm:mt-16 sm:pt-6">
-          <span className="text-[11px] uppercase tracking-[0.24em] text-ivory/65">
-            Scroll to discover the sanctuary
+        <div className="hero-scroll-cue flex items-center justify-between border-t border-ivory/15 pt-4 sm:pt-5">
+          <span className="text-[11px] uppercase tracking-[0.22em] text-ivory/75">
+            {RETREAT_BRAND.locationLabel} · Scroll to explore
           </span>
           <a
             href="#about"

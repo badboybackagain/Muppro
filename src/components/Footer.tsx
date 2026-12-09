@@ -34,8 +34,9 @@ export function Footer() {
             </div>
 
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/75">
-              A peaceful 25-acre nature retreat in Khatpewadi, Bhukum—hill-view
-              cottages, Satvik dining, and quiet weekends near Pune.
+              A peaceful 25-acre Ayurvedic wellness and nature retreat in
+              Khatpewadi, Bhukum—quiet stays, Pathyam dining, and mindful living
+              near Pune.
             </p>
 
             {/* Verified Social Links */}
@@ -121,6 +122,18 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/75">
               <li>
                 <a
+                  href="#senior-retreat"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo("#senior-retreat");
+                  }}
+                  className="transition-colors hover:text-ivory"
+                >
+                  Senior Wellness Stays
+                </a>
+              </li>
+              <li>
+                <a
                   href="#dining"
                   onClick={(e) => {
                     e.preventDefault();
@@ -140,7 +153,7 @@ export function Footer() {
                   }}
                   className="transition-colors hover:text-ivory"
                 >
-                  Plan Your Stay Enquiry
+                  Check Stay Availability
                 </a>
               </li>
               <li>

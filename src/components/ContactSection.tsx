@@ -43,7 +43,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative overflow-hidden bg-ivory py-16 sm:py-28 lg:py-32"
+      className="relative scroll-mt-20 overflow-hidden bg-ivory py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
@@ -54,12 +54,13 @@ export function ContactSection() {
             </p>
             <h2 className="contact-reveal mt-4 font-serif text-4xl font-normal leading-[1.1] text-forest sm:text-5xl">
               Easy to reach,{" "}
-              <span className="italic text-olive">worlds apart.</span>
+              <span className="italic text-clay">worlds apart.</span>
             </h2>
             <p className="contact-reveal mt-4 text-base leading-relaxed text-ink-secondary">
-              Situated amidst a lush 25–27 acre green campus off Paud / Mulshi
+              Situated amidst a serene 25–27 acre green campus off Paud / Mulshi
               Road in Khatpewadi, Bhukum—around 20–30 minutes from Pune&apos;s
-              Chandni Chowk.
+              Chandni Chowk. Speak with our hospitality desk to discuss room
+              comfort, meals, or stay enquiries.
             </p>
 
             {/* Verified Details List */}

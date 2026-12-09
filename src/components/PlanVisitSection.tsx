@@ -13,8 +13,11 @@ import {
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getGsap } from "@/lib/gsap";
 import {
+  ENQUIRY_TYPE_OPTIONS,
+  PLANNING_FOR_OPTIONS,
   RETREAT_CONTACT,
   RETREAT_IMAGES,
+  STAY_DURATION_OPTIONS,
   buildWhatsAppUrl,
 } from "@/data/retreat";
 
@@ -22,23 +25,29 @@ const ENQUIRY_WEBHOOK_URL =
   process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ||
   "https://automate.nirosha.org/webhook/muppra";
 
-const VISIT_PURPOSES = [
-  "AC Cottage Weekend Stay",
-  "Family Staycation & Pathyam Dining",
-  "2–5 Day Preventive Rejuvenation",
-  "Day Visit, Gaushala & Nature Walk",
-  "Senior Citizen Peaceful Stay",
-  "Other / Custom Visit",
-];
+interface PlanVisitSectionProps {
+  planningFor: string;
+  enquiryType: string;
+  onPlanningForChange: (value: string) => void;
+  onEnquiryTypeChange: (value: string) => void;
+}
 
-export function PlanVisitSection() {
+export function PlanVisitSection({
+  planningFor,
+  enquiryType,
+  onPlanningForChange,
+  onEnquiryTypeChange,
+}: PlanVisitSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [guestName, setGuestName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [customPlanningFor, setCustomPlanningFor] = useState("");
+  const [arrivalDate, setArrivalDate] = useState("");
+  const [stayDuration, setStayDuration] = useState<string>(
+    STAY_DURATION_OPTIONS[1]
+  );
   const [guestsCount, setGuestsCount] = useState("");
-  const [visitPurpose, setVisitPurpose] = useState(VISIT_PURPOSES[0]);
-  const [customPurpose, setCustomPurpose] = useState("");
-  const [preferredDates, setPreferredDates] = useState("");
   const [notes, setNotes] = useState("");
   const [submitState, setSubmitState] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -69,19 +78,26 @@ export function PlanVisitSection() {
     return () => ctx.revert();
   }, []);
 
-  const resolvedPurpose =
-    visitPurpose === "Other / Custom Visit" && customPurpose.trim()
-      ? customPurpose.trim()
-      : visitPurpose;
+  const resolvedPlanningFor =
+    planningFor === "Other" && customPlanningFor.trim()
+      ? customPlanningFor.trim()
+      : planningFor;
+
+  const formattedArrivalDates = [arrivalDate.trim(), stayDuration]
+    .filter(Boolean)
+    .join(" · ");
 
   const messageLines = [
     `Hello Team MUPPRA,${guestName.trim() ? ` my name is ${guestName.trim()}.` : ""}`,
-    phone.trim() ? `Contact Number: ${phone.trim()}` : "",
-    `Purpose of Visit: ${resolvedPurpose}`,
-    guestsCount.trim() ? `Guests: ${guestsCount.trim()}` : "",
-    preferredDates.trim() ? `Preferred Dates: ${preferredDates.trim()}` : "",
-    notes.trim() ? `Notes: ${notes.trim()}` : "",
-    "Could you please share cottage availability, meal inclusions, and stay details at your Bhukum campus?",
+    phone.trim() ? `Mobile Number: ${phone.trim()}` : "",
+    email.trim() ? `Email: ${email.trim()}` : "",
+    `Planning Stay For: ${resolvedPlanningFor}`,
+    `Type of Enquiry: ${enquiryType}`,
+    arrivalDate.trim() ? `Preferred Arrival Date: ${arrivalDate.trim()}` : "",
+    `Expected Stay Duration: ${stayDuration}`,
+    guestsCount.trim() ? `Number of Guests: ${guestsCount.trim()}` : "",
+    notes.trim() ? `Additional Requirements: ${notes.trim()}` : "",
+    "Could you please share suitable cottage availability, meal inclusions, and available wellness sessions at your Bhukum campus?",
   ].filter(Boolean);
 
   const composedWhatsappMessage = messageLines.join("\n");
@@ -102,9 +118,14 @@ export function PlanVisitSection() {
         body: JSON.stringify({
           name: guestName.trim(),
           phone: phone.trim(),
-          purpose: resolvedPurpose,
+          email: email.trim(),
+          planningFor: resolvedPlanningFor,
+          enquiryType,
+          purpose: `${enquiryType} (${resolvedPlanningFor})`,
+          arrivalDate: arrivalDate.trim(),
+          stayDuration,
           guests: guestsCount.trim(),
-          preferredDates: preferredDates.trim(),
+          preferredDates: formattedArrivalDates,
           notes: notes.trim(),
           message: composedWhatsappMessage,
           source: "muppra-bhukum-website",
@@ -119,9 +140,10 @@ export function PlanVisitSection() {
       setSubmitState("success");
       setGuestName("");
       setPhone("");
+      setEmail("");
+      setCustomPlanningFor("");
+      setArrivalDate("");
       setGuestsCount("");
-      setCustomPurpose("");
-      setPreferredDates("");
       setNotes("");
     } catch (err) {
       setSubmitState("error");
@@ -137,7 +159,7 @@ export function PlanVisitSection() {
     <section
       id="plan-visit"
       ref={sectionRef}
-      className="relative overflow-hidden bg-forest-deep py-16 text-ivory sm:py-28 lg:py-36"
+      className="relative scroll-mt-20 overflow-hidden bg-forest-deep py-14 text-ivory sm:py-20 lg:py-24"
     >
       {/* Atmospheric Backdrop */}
       <div className="pointer-events-none absolute inset-0">
@@ -152,34 +174,55 @@ export function PlanVisitSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-8 border border-ivory/15 bg-forest/90 p-5 backdrop-blur-md sm:gap-12 sm:p-10 lg:grid-cols-12 lg:p-14">
+        <div className="grid grid-cols-1 items-start gap-8 border border-ivory/15 bg-forest/90 p-5 backdrop-blur-md sm:gap-12 sm:p-10 lg:grid-cols-12 lg:p-14">
           {/* Left Conversion Copy */}
           <div className="min-w-0 lg:col-span-5">
             <div className="plan-reveal inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-sage">
               <CalendarHeart className="h-3.5 w-3.5" />
-              <span>Plan Your Visit</span>
+              <span>Plan Your Peaceful Stay</span>
             </div>
 
             <h2 className="plan-reveal mt-3 font-serif text-3xl font-normal leading-[1.08] text-ivory sm:mt-4 sm:text-5xl">
-              Step away this weekend.{" "}
-              <span className="italic text-sage">Bhukum awaits.</span>
+              Step into stillness.{" "}
+              <span className="italic text-sage">
+                Plan your wellness stay.
+              </span>
             </h2>
 
-            <p className="plan-reveal mt-4 text-sm leading-relaxed text-ivory/80 sm:mt-5 sm:text-base">
-              Please confirm directly with our Bhukum hospitality desk by phone
-              or WhatsApp whether your room tariff includes daily Satvik meals
-              and relaxation sessions. Please note this is a quiet,
-              digital-detox campus with no loud parties, swimming pools, or
-              alcohol.
+            <p className="plan-reveal mt-4 text-base leading-relaxed text-ivory/85">
+              Share your preferred dates and stay type so our Bhukum desk can
+              confirm room availability, Pathyam meal inclusions, and available
+              Ayurvedic wellness sessions.
             </p>
 
-            <div className="plan-reveal mt-6 sm:mt-8">
+            <div className="plan-reveal mt-6 border-t border-ivory/12 pt-5 text-sm leading-relaxed text-ivory/75">
+              <p>
+                Prefer speaking directly before deciding? Call our hospitality
+                desk on{" "}
+                <a
+                  href={RETREAT_CONTACT.bhukumPhones[0].href}
+                  className="whitespace-nowrap font-medium text-ivory underline underline-offset-4"
+                >
+                  {RETREAT_CONTACT.bhukumPhones[0].display}
+                </a>{" "}
+                or{" "}
+                <a
+                  href={RETREAT_CONTACT.bhukumPhones[1].href}
+                  className="whitespace-nowrap font-medium text-ivory underline underline-offset-4"
+                >
+                  {RETREAT_CONTACT.bhukumPhones[1].display}
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="plan-reveal mt-6 sm:mt-7">
               <a
                 href={RETREAT_CONTACT.bhukumPhones[0].href}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.15em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
               >
                 <Phone className="h-3.5 w-3.5" />
-                Call Bhukum Desk
+                Speak With Our Team
               </a>
             </div>
           </div>
@@ -187,21 +230,21 @@ export function PlanVisitSection() {
           {/* Right Properly Structured Enquiry Form */}
           <div className="plan-reveal min-w-0 border border-ivory/15 bg-ivory p-5 text-ink sm:p-8 lg:col-span-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-clay">
-              Stay Enquiry Form
+              Stay &amp; Wellness Enquiry
             </p>
             <h3 className="mt-1.5 font-serif text-2xl text-forest sm:mt-2 sm:text-3xl">
-              Tailor your WhatsApp enquiry
+              Check Stay Availability
             </h3>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-              {/* Row 1: Name & Phone */}
+              {/* Row 1: Full Name & Mobile Number */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="min-w-0">
                   <label
                     htmlFor="enquiry-name"
-                    className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-secondary"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    Your Name
+                    Full Name <span className="text-clay">*</span>
                   </label>
                   <input
                     id="enquiry-name"
@@ -214,7 +257,7 @@ export function PlanVisitSection() {
                       setGuestName(e.target.value);
                       if (submitState !== "idle") setSubmitState("idle");
                     }}
-                    placeholder="Full name"
+                    placeholder="Your full name"
                     className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
                   />
                 </div>
@@ -222,9 +265,9 @@ export function PlanVisitSection() {
                 <div className="min-w-0">
                   <label
                     htmlFor="enquiry-phone"
-                    className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-secondary"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    Phone Number
+                    Mobile Number <span className="text-clay">*</span>
                   </label>
                   <input
                     id="enquiry-phone"
@@ -243,25 +286,104 @@ export function PlanVisitSection() {
                 </div>
               </div>
 
-              {/* Row 2: Purpose of Visit */}
+              {/* Row 2: Optional Email & Planning a Stay For */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="enquiry-email"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                  >
+                    Email Address (Optional)
+                  </label>
+                  <input
+                    id="enquiry-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (submitState !== "idle") setSubmitState("idle");
+                    }}
+                    placeholder="name@example.com"
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                  />
+                </div>
+
+                <div className="min-w-0">
+                  <label
+                    htmlFor="enquiry-planning-for"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                  >
+                    Planning a Stay For
+                  </label>
+                  <div className="relative mt-1.5">
+                    <select
+                      id="enquiry-planning-for"
+                      name="planningFor"
+                      value={planningFor}
+                      onChange={(e) => {
+                        onPlanningForChange(e.target.value);
+                        if (submitState !== "idle") setSubmitState("idle");
+                      }}
+                      className="w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2.5 pl-3.5 pr-10 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                    >
+                      {PLANNING_FOR_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {planningFor === "Other" && (
+                <div className="min-w-0">
+                  <label
+                    htmlFor="enquiry-custom-planning"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                  >
+                    Please Specify Who Is Visiting
+                  </label>
+                  <input
+                    id="enquiry-custom-planning"
+                    name="customPlanningFor"
+                    type="text"
+                    value={customPlanningFor}
+                    onChange={(e) => setCustomPlanningFor(e.target.value)}
+                    placeholder="e.g. Elderly aunt and uncle, family elder group..."
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                  />
+                </div>
+              )}
+
+              {/* Row 3: Type of Enquiry */}
               <div className="min-w-0">
                 <label
-                  htmlFor="enquiry-purpose"
-                  className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-secondary"
+                  htmlFor="enquiry-type"
+                  className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                 >
-                  Purpose of Visit
+                  Type of Enquiry
                 </label>
                 <div className="relative mt-1.5">
                   <select
-                    id="enquiry-purpose"
-                    name="purpose"
-                    value={visitPurpose}
-                    onChange={(e) => setVisitPurpose(e.target.value)}
+                    id="enquiry-type"
+                    name="enquiryType"
+                    value={enquiryType}
+                    onChange={(e) => {
+                      onEnquiryTypeChange(e.target.value);
+                      if (submitState !== "idle") setSubmitState("idle");
+                    }}
                     className="w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2.5 pl-3.5 pr-10 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
                   >
-                    {VISIT_PURPOSES.map((purpose) => (
-                      <option key={purpose} value={purpose}>
-                        {purpose}
+                    {ENQUIRY_TYPE_OPTIONS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
                       </option>
                     ))}
                   </select>
@@ -272,34 +394,59 @@ export function PlanVisitSection() {
                 </div>
               </div>
 
-              {visitPurpose === "Other / Custom Visit" && (
+              {/* Row 4: Preferred Arrival Date, Expected Stay Duration, Guests */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="min-w-0">
                   <label
-                    htmlFor="enquiry-custom-purpose"
-                    className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-secondary"
+                    htmlFor="enquiry-arrival-date"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    Specify Visit Type
+                    Preferred Arrival Date
                   </label>
                   <input
-                    id="enquiry-custom-purpose"
-                    name="customPurpose"
-                    type="text"
-                    value={customPurpose}
-                    onChange={(e) => setCustomPurpose(e.target.value)}
-                    placeholder="Describe what brings you to Bhukum"
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                    id="enquiry-arrival-date"
+                    name="arrivalDate"
+                    type="date"
+                    value={arrivalDate}
+                    onChange={(e) => setArrivalDate(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
                   />
                 </div>
-              )}
 
-              {/* Row 3: Guests & Preferred Dates */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="enquiry-duration"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                  >
+                    Expected Duration
+                  </label>
+                  <div className="relative mt-1.5">
+                    <select
+                      id="enquiry-duration"
+                      name="stayDuration"
+                      value={stayDuration}
+                      onChange={(e) => setStayDuration(e.target.value)}
+                      className="w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2.5 pl-3.5 pr-9 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                    >
+                      {STAY_DURATION_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
+                    />
+                  </div>
+                </div>
+
                 <div className="min-w-0">
                   <label
                     htmlFor="enquiry-guests"
-                    className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-secondary"
+                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    No. of Guests
+                    Number of Guests
                   </label>
                   <input
                     id="enquiry-guests"
@@ -307,37 +454,19 @@ export function PlanVisitSection() {
                     type="text"
                     value={guestsCount}
                     onChange={(e) => setGuestsCount(e.target.value)}
-                    placeholder="e.g. 2 Adults, 1 Child"
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
-                  />
-                </div>
-
-                <div className="min-w-0">
-                  <label
-                    htmlFor="enquiry-dates"
-                    className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-secondary"
-                  >
-                    Preferred Dates
-                  </label>
-                  <input
-                    id="enquiry-dates"
-                    name="dates"
-                    type="text"
-                    value={preferredDates}
-                    onChange={(e) => setPreferredDates(e.target.value)}
-                    placeholder="e.g. Sat – Sun or dates"
+                    placeholder="e.g. 2 Parents"
                     className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
 
-              {/* Row 4: Optional Notes */}
+              {/* Row 5: Optional Additional Requirements */}
               <div className="min-w-0">
                 <label
                   htmlFor="enquiry-notes"
-                  className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-secondary"
+                  className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                 >
-                  Notes or Preferences (Optional)
+                  Additional Requirements (Optional)
                 </label>
                 <textarea
                   id="enquiry-notes"
@@ -345,7 +474,7 @@ export function PlanVisitSection() {
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Cottage preference, Satvik meals, senior guest needs..."
+                  placeholder="Room proximity, Satvik meals, or Ayurvedic wellness interest (please avoid sharing sensitive medical details)"
                   className="mt-1.5 w-full resize-none rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
                 />
               </div>
@@ -392,25 +521,25 @@ export function PlanVisitSection() {
                 <button
                   type="submit"
                   disabled={submitState === "submitting"}
-                  className="group flex w-full items-center justify-center gap-2 rounded-full bg-forest px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ivory transition-colors hover:bg-olive disabled:cursor-not-allowed disabled:opacity-70 sm:px-6 sm:py-4 sm:text-xs sm:tracking-[0.18em]"
+                  className="group flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-olive disabled:cursor-not-allowed disabled:opacity-70 sm:px-6 sm:py-4 sm:tracking-[0.18em]"
                 >
                   {submitState === "submitting" ? (
                     <>
-                      <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin sm:h-4 sm:w-4" />
+                      <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                       <span>Sending Enquiry...</span>
                     </>
                   ) : (
                     <>
-                      <WhatsAppIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                      <span className="sm:hidden">Enquire on WhatsApp</span>
+                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                      <span className="sm:hidden">Check Stay Availability</span>
                       <span className="hidden sm:inline">
-                        Enquire About Your Stay on WhatsApp
+                        Check Stay Availability on WhatsApp
                       </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </>
                   )}
                 </button>
-                <p className="mt-3 text-center text-[11px] text-ink-secondary">
+                <p className="mt-3 text-center text-xs text-ink-secondary">
                   Connects directly with Team MUPPRA on{" "}
                   <span className="whitespace-nowrap font-medium text-forest">
                     {RETREAT_CONTACT.helplinePhone.display}

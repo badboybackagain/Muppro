@@ -2,25 +2,25 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Trees, Sun, Sparkles } from "lucide-react";
+import { ArrowUpRight, Trees, HeartHandshake, Sparkles } from "lucide-react";
 import { getGsap } from "@/lib/gsap";
-import { RETREAT_IMAGES } from "@/data/retreat";
+import { RETREAT_BRAND, RETREAT_IMAGES } from "@/data/retreat";
 
 const PILLARS = [
   {
+    icon: Sparkles,
+    title: "Ayurvedic Heritage",
+    text: "Rooted in Kerala Ayurveda since 1940 and Pune since 1997—clinical care on muppra.com, serene stays at Bhukum.",
+  },
+  {
     icon: Trees,
     title: "25–27 Acre Green Campus",
-    text: "Set amidst lush greenery in Khatpewadi, Bhukum—just 20–30 minutes from Pune's Chandni Chowk.",
+    text: "Level garden paths, 100+ Tharparkar cows, green lawns, and Pathyam vegetarian meals near Pune.",
   },
   {
-    icon: Sun,
-    title: "Quiet Digital Detox",
-    text: "No loud parties, swimming pools, or alcohol. Trade city rush for morning birdwatching, cool breezes, and deep rest.",
-  },
-  {
-    icon: Sparkles,
-    title: "Trusted Heritage Since 1940",
-    text: "Stewarded by MUPPRA—rooted in Kerala since 1940 and Pune since 1997—welcoming healthy holidaymakers too.",
+    icon: HeartHandshake,
+    title: "Peaceful Mindful Living",
+    text: "A calm, alcohol-free sanctuary created for families and guests seeking restorative rest together.",
   },
 ];
 
@@ -110,38 +110,46 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="paper-grain relative overflow-hidden bg-cream py-16 sm:py-28 lg:py-40"
+      className="paper-grain relative scroll-mt-20 overflow-hidden bg-cream py-10 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Narrative */}
           <div className="lg:col-span-6">
             <p className="about-reveal text-xs font-semibold uppercase tracking-[0.26em] text-clay">
-              About the Retreat
+              About MUPPRA Retreat
             </p>
             <h2 className="about-reveal mt-4 font-serif text-4xl font-normal leading-[1.1] text-forest sm:text-5xl lg:text-[3.4rem]">
-              A quiet pause in Bhukum, crafted for{" "}
-              <span className="italic text-olive">unhurried days.</span>
+              More than a stay—{" "}
+              <span className="italic text-clay">
+                a sanctuary rooted in Ayurveda.
+              </span>
             </h2>
 
-            <div className="about-reveal mt-7 space-y-5 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
+            <div className="about-reveal mt-5 space-y-4 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
               <p>
-                Nestled inside a serene 25–27 acre green campus in Khatpewadi,
-                Bhukum, MUPPRA offers a restorative escape just 20–30 minutes
-                from Pune&apos;s Chandni Chowk. Mornings here open to birdsong,
-                herb plantations, cool breezes, and wide hill views.
+                Set across 25–27 lush acres in Khatpewadi, Bhukum—just 20 minutes
+                from Chandni Chowk—MUPPRA blends peaceful cottages, flat garden
+                walks, our 100+ cow Goshala, and nourishing Pathyam meals.
               </p>
               <p>
-                Alongside MUPPRA&apos;s dedicated clinical hospital and city
-                clinics on muppra.com, the Bhukum campus welcomes families,
-                couples, and weekend visitors for non-medical cottage staycations,
-                Satvik thalis at Pathyam restaurant, and 2-to-5-day rejuvenation
-                breaks.
+                While{" "}
+                <a
+                  href={RETREAT_BRAND.hospitalWebsiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-forest underline decoration-clay/45 underline-offset-4 transition-colors hover:text-clay"
+                >
+                  muppra.com
+                </a>{" "}
+                serves clinical consultations and hospital treatments, our Bhukum
+                retreat welcomes families and wellness seekers for restful stays
+                and traditional rejuvenation.
               </p>
             </div>
 
             {/* Editorial Highlights Strip */}
-            <div className="about-reveal mt-10 grid grid-cols-1 gap-6 border-t border-ink/12 pt-8 sm:grid-cols-3">
+            <div className="about-reveal mt-7 grid grid-cols-1 gap-4 border-t border-ink/12 pt-6 sm:mt-10 sm:grid-cols-3 sm:gap-6 sm:pt-8">
               {PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
@@ -152,12 +160,28 @@ export function AboutSection() {
                     <h3 className="font-serif text-xl font-medium text-forest">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs leading-relaxed text-ink-secondary">
+                    <p className="text-sm leading-relaxed text-ink-secondary">
                       {pillar.text}
                     </p>
                   </div>
                 );
               })}
+            </div>
+
+            <div className="about-reveal mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#senior-retreat"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById("senior-retreat")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-olive"
+              >
+                Explore Senior Wellness Stays
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
 

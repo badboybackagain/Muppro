@@ -12,6 +12,7 @@ import {
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { getGsap } from "@/lib/gsap";
 import {
+  EnquiryPreset,
   RETREAT_CONTACT,
   RETREAT_IMAGES,
   STAY_FORMATS,
@@ -20,7 +21,11 @@ import {
 
 const MOBILE_STAY_SLIDES = [...STAY_FORMATS, STAY_FORMATS[0]];
 
-export function StaySection() {
+interface StaySectionProps {
+  onEnquirePreset?: (preset: EnquiryPreset) => void;
+}
+
+export function StaySection({ onEnquirePreset }: StaySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [selectedId, setSelectedId] = useState(STAY_FORMATS[0].id);
 
@@ -155,25 +160,27 @@ export function StaySection() {
     <section
       id="stay"
       ref={sectionRef}
-      className="relative overflow-hidden bg-forest py-16 text-ivory sm:py-28 lg:py-40"
+      className="relative scroll-mt-20 overflow-hidden bg-forest py-14 text-ivory sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-8 border-b border-ivory/12 pb-12 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-ivory/12 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="stay-reveal text-xs font-semibold uppercase tracking-[0.26em] text-sage">
-              Stay &amp; Accommodation
+              Accommodation &amp; Comfortable Stays
             </p>
-            <h2 className="stay-reveal mt-4 font-serif text-4xl font-normal leading-[1.08] text-ivory sm:text-5xl lg:text-[3.5rem]">
-              Restful quarters shaped by{" "}
-              <span className="italic text-sage">quiet garden mornings.</span>
+            <h2 className="stay-reveal mt-3 font-serif text-4xl font-normal leading-[1.08] text-ivory sm:text-5xl lg:text-[3.4rem]">
+              Quiet rooms shaped for{" "}
+              <span className="italic text-sage">
+                rest &amp; natural calm.
+              </span>
             </h2>
           </div>
 
-          <p className="stay-reveal max-w-md text-sm leading-relaxed text-ivory/75 sm:text-base">
-            Stay in spotless air-conditioned cottages and balcony rooms
-            overlooking hills and herb plantations. Call directly to confirm
-            whether your tariff includes Satvik meals and relaxation sessions.
+          <p className="stay-reveal max-w-md text-sm leading-relaxed text-ivory/80 sm:text-base">
+            Clean air-conditioned cottages and balcony rooms beside open lawns
+            and Pathyam dining. Contact our Bhukum desk to confirm room access
+            and tariff meal inclusions.
           </p>
         </div>
 
@@ -250,8 +257,6 @@ export function StaySection() {
           <div className="mb-5 grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
             {STAY_FORMATS.map((stay, idx) => {
               const isSelected = activeDot === idx;
-              const shortLabel =
-                idx === 0 ? "Cottages" : idx === 1 ? "Family" : "Detox";
               return (
                 <button
                   key={stay.id}
@@ -261,13 +266,13 @@ export function StaySection() {
                     setMobileSlide(idx);
                     setIsPaused(true);
                   }}
-                  className={`rounded-full px-2 py-2 text-center text-[10px] font-medium uppercase tracking-[0.08em] transition-colors sm:px-3.5 sm:text-[11px] sm:tracking-[0.14em] ${
+                  className={`rounded-full px-2 py-2.5 text-center text-[10px] font-medium uppercase tracking-[0.08em] transition-colors sm:px-3.5 sm:text-[11px] sm:tracking-[0.14em] ${
                     isSelected
                       ? "bg-ivory text-forest"
-                      : "border border-ivory/25 text-ivory/75 hover:border-ivory/60 hover:text-ivory"
+                      : "border border-ivory/25 text-ivory/80 hover:border-ivory/60 hover:text-ivory"
                   }`}
                 >
-                  0{idx + 1} · {shortLabel}
+                  0{idx + 1} · {stay.shortLabel}
                 </button>
               );
             })}
@@ -284,11 +289,13 @@ export function StaySection() {
               style={{ transform: `translateX(-${mobileSlide * 100}%)` }}
             >
               {MOBILE_STAY_SLIDES.map((stay, idx) => {
+                const isClone = idx === STAY_FORMATS.length;
                 const msg = `Hello Team MUPPRA, I would like to enquire about the "${stay.title}" (${stay.duration}) at your Bhukum retreat campus. Could you share available room options and details?`;
                 const displayNumber = (idx % STAY_FORMATS.length) + 1;
                 return (
                   <div
                     key={`${stay.id}-m-${idx}`}
+                    aria-hidden={isClone || undefined}
                     className="w-full shrink-0"
                   >
                     <div className="flex flex-col justify-between border border-ivory/15 bg-forest-deep/65 p-5 sm:p-8">
@@ -302,9 +309,15 @@ export function StaySection() {
                           </span>
                         </div>
 
-                        <h3 className="mt-5 font-serif text-2xl text-ivory sm:text-3xl">
-                          {stay.title}
-                        </h3>
+                        {isClone ? (
+                          <p className="mt-5 font-serif text-2xl text-ivory sm:text-3xl">
+                            {stay.title}
+                          </p>
+                        ) : (
+                          <h3 className="mt-5 font-serif text-2xl text-ivory sm:text-3xl">
+                            {stay.title}
+                          </h3>
+                        )}
                         <p className="mt-1 text-xs tracking-wide text-sage">
                           {stay.subtitle}
                         </p>
@@ -327,19 +340,37 @@ export function StaySection() {
 
                       <div className="mt-7 border-t border-ivory/12 pt-5">
                         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                          <button
+                            type="button"
+                            tabIndex={isClone ? -1 : undefined}
+                            onClick={() =>
+                              onEnquirePreset?.({
+                                planningFor: stay.defaultPlanningFor,
+                                enquiryType: stay.defaultEnquiryType,
+                                sourceLabel: stay.title,
+                              })
+                            }
+                            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-ivory px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-cream sm:w-auto"
+                          >
+                            <span>Enquire About Stay Availability</span>
+                            <ArrowUpRight className="h-4 w-4" />
+                          </button>
+
                           <a
                             href={buildWhatsAppUrl(msg)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-5 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:bg-cream sm:w-auto"
+                            tabIndex={isClone ? -1 : undefined}
+                            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
                           >
                             <WhatsAppIcon className="h-4 w-4" />
-                            Enquire on WhatsApp
+                            WhatsApp
                           </a>
 
                           <a
                             href={RETREAT_CONTACT.bhukumPhones[0].href}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
+                            tabIndex={isClone ? -1 : undefined}
+                            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
                           >
                             <Phone className="h-3.5 w-3.5" />
                             Call {RETREAT_CONTACT.bhukumPhones[0].display}
@@ -402,7 +433,7 @@ export function StaySection() {
         </div>
 
         {/* Desktop Interactive Stay Format Selector (Unchanged >=1024px) */}
-        <div className="stay-reveal mt-16 hidden border-t border-ivory/15 pt-12 lg:grid lg:grid-cols-12 lg:gap-12">
+        <div className="stay-reveal mt-10 hidden border-t border-ivory/15 pt-10 lg:grid lg:grid-cols-12 lg:gap-12">
           {/* Left Format Tabs */}
           <div className="flex flex-col divide-y divide-ivory/12 lg:col-span-5">
             {STAY_FORMATS.map((stay, idx) => {
@@ -475,19 +506,34 @@ export function StaySection() {
 
             <div className="mt-9 border-t border-ivory/12 pt-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onEnquirePreset?.({
+                      planningFor: activeStay.defaultPlanningFor,
+                      enquiryType: activeStay.defaultEnquiryType,
+                      sourceLabel: activeStay.title,
+                    })
+                  }
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:bg-cream sm:w-auto"
+                >
+                  <span>Enquire About Stay Availability</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+
                 <a
                   href={buildWhatsAppUrl(enquiryMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-cream sm:w-auto"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  Enquire on WhatsApp
+                  WhatsApp Desk
                 </a>
 
                 <a
                   href={RETREAT_CONTACT.bhukumPhones[0].href}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-ivory/35 px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-ivory transition-colors hover:border-ivory hover:bg-ivory/10 sm:w-auto"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   Call {RETREAT_CONTACT.bhukumPhones[0].display}

@@ -125,18 +125,18 @@ export function GallerySection() {
     <section
       id="gallery"
       ref={sectionRef}
-      className="paper-grain relative overflow-hidden bg-cream py-16 sm:py-28 lg:py-36"
+      className="paper-grain relative scroll-mt-20 overflow-hidden bg-cream py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Header + Filter Controls */}
         <div className="flex flex-col justify-between gap-8 border-b border-ink/12 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-clay">
-              Photo Gallery
+              Campus &amp; Wellness Gallery
             </p>
             <h2 className="mt-4 font-serif text-4xl font-normal leading-[1.08] text-forest sm:text-5xl">
-              Glimpses of stillness across{" "}
-              <span className="italic text-olive">campus &amp; hills.</span>
+              Peaceful spaces across{" "}
+              <span className="italic text-clay">cottages, Goshala &amp; halls.</span>
             </h2>
           </div>
 
@@ -265,6 +265,7 @@ export function GallerySection() {
                   key={activeLightboxItem.videoSrc}
                   src={activeLightboxItem.videoSrc}
                   poster={activeLightboxItem.image}
+                  preload="metadata"
                   controls
                   autoPlay
                   playsInline

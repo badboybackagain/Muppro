@@ -53,7 +53,7 @@ export function DiningSection() {
     <section
       id="dining"
       ref={sectionRef}
-      className="relative overflow-hidden bg-ivory py-16 sm:py-28 lg:py-36"
+      className="relative scroll-mt-20 overflow-hidden bg-ivory py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Top Editorial Row */}
@@ -74,9 +74,9 @@ export function DiningSection() {
             <strong className="font-medium text-forest">
               Pathyam Ayurvedic Restaurant
             </strong>{" "}
-            serves wholesome vegetarian thalis crafted by Ayurvedic chefs with
-            organic campus-grown vegetables and fresh A2 dairy—welcoming both
-            staycation guests and weekend visitors for sunset views.
+            prepares light vegetarian meals with campus-grown organic produce
+            and fresh A2 dairy for stay guests and visiting families. Please
+            confirm meal inclusions with your tariff.
           </p>
         </div>
 
@@ -124,7 +124,7 @@ export function DiningSection() {
         </div>
 
         {/* 4 Editorial Notes */}
-        <div className="dining-reveal mt-14 grid grid-cols-1 gap-8 border-t border-ink/12 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="dining-reveal mt-10 grid grid-cols-1 gap-7 border-t border-ink/12 pt-8 sm:grid-cols-2 lg:grid-cols-4">
           {DINING_HIGHLIGHTS.map((item) => (
             <div key={item.title} className="space-y-2.5">
               <div className="flex items-center gap-2 text-clay">
