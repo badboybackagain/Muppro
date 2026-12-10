@@ -65,6 +65,33 @@ export function SeniorWellnessSection({
     return () => ctx.revert();
   }, []);
 
+  const ctaButtons = (
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+      <button
+        type="button"
+        onClick={() =>
+          onEnquirePreset({
+            planningFor: "My Parents",
+            enquiryType: "Senior Citizen Relaxation Stay",
+            sourceLabel: "Senior Wellness Section",
+          })
+        }
+        className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-olive sm:w-auto"
+      >
+        <span>Enquire About a Wellness Stay</span>
+        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </button>
+
+      <a
+        href={RETREAT_CONTACT.bhukumPhones[0].href}
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-forest/25 bg-cream px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:border-forest hover:bg-sage/35 sm:w-auto"
+      >
+        <Phone className="h-3.5 w-3.5" />
+        <span>Speak With Our Team</span>
+      </a>
+    </div>
+  );
+
   return (
     <section
       id="senior-retreat"
@@ -73,8 +100,8 @@ export function SeniorWellnessSection({
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
-          {/* Left Editorial Portrait + Respectful Note */}
-          <div className="lg:col-span-5">
+          {/* Left Editorial Portrait + Respectful Note (second on mobile, first on desktop) */}
+          <div className="order-2 lg:order-1 lg:col-span-5">
             <div className="senior-image-clip relative overflow-hidden bg-cream">
               <div className="relative aspect-[4/3] w-full sm:aspect-[4/5]">
                 <Image
@@ -115,8 +142,8 @@ export function SeniorWellnessSection({
             </div>
           </div>
 
-          {/* Right Narrative + Verified Offerings + Lead CTA */}
-          <div className="lg:col-span-7">
+          {/* Right Narrative + Verified Offerings + Lead CTA (first on mobile, second on desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-7">
             <div className="senior-reveal inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-clay">
               <HeartHandshake className="h-3.5 w-3.5" />
               <span>Restorative Wellness Stays</span>
@@ -158,32 +185,14 @@ export function SeniorWellnessSection({
               ))}
             </div>
 
-            {/* Primary Conversion CTAs */}
-            <div className="senior-reveal mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  onEnquirePreset({
-                    planningFor: "My Parents",
-                    enquiryType: "Senior Citizen Relaxation Stay",
-                    sourceLabel: "Senior Wellness Section",
-                  })
-                }
-                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-olive sm:w-auto"
-              >
-                <span>Enquire About a Wellness Stay</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </button>
-
-              <a
-                href={RETREAT_CONTACT.bhukumPhones[0].href}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-forest/25 bg-cream px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:border-forest hover:bg-sage/35 sm:w-auto"
-              >
-                <Phone className="h-3.5 w-3.5" />
-                <span>Speak With Our Team</span>
-              </a>
+            {/* Desktop Conversion CTAs */}
+            <div className="senior-reveal mt-8 hidden lg:block">
+              {ctaButtons}
             </div>
           </div>
+
+          {/* Mobile Conversion CTAs (after image) */}
+          <div className="senior-reveal order-3 lg:hidden">{ctaButtons}</div>
         </div>
       </div>
     </section>

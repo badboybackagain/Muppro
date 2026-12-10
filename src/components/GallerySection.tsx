@@ -144,7 +144,7 @@ export function GallerySection() {
           <div
             role="tablist"
             aria-label="Gallery category filter"
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-1.5 sm:gap-2"
           >
             {CATEGORIES.map((category) => {
               const isSelected = category === activeCategory;
@@ -158,7 +158,7 @@ export function GallerySection() {
                     setActiveCategory(category);
                     setLightboxIndex(null);
                   }}
-                  className={`rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-all duration-300 ${
+                  className={`rounded-full px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] transition-all duration-300 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em] ${
                     isSelected
                       ? "bg-forest text-ivory"
                       : "border border-ink/15 bg-ivory/80 text-ink-secondary hover:border-forest hover:text-forest"
