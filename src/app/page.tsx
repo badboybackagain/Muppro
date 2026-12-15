@@ -12,7 +12,7 @@ const structuredData = [
     "@type": "LodgingBusiness",
     name: "MUPPRA Ayurvedic Wellness & Nature Retreat",
     description:
-      "A peaceful, family-oriented Ayurvedic wellness and nature retreat in Khatpewadi, Bhukum near Pune—offering quiet accommodation, Ayurvedic wellness experiences, a 100+ cow Goshala, Pathyam vegetarian dining, and serene natural surroundings.",
+      "Rooted in authentic Ayurvedic healthcare and healing traditions in Khatpewadi, Bhukum near Pune—offering peaceful residential stays, available Ayurvedic wellness sessions, a 100+ cow Goshala, Pathyam vegetarian dining, and serene greenery.",
     url: resolveUrl("/"),
     telephone: "+91-9175692255",
     email: RETREAT_CONTACT.email,

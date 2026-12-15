@@ -120,6 +120,14 @@ export function buildWhatsAppUrl(customMessage?: string): string {
  * and compressed on-campus video reels alongside select atmospheric retreat imagery.
  */
 export const RETREAT_IMAGES = {
+  heroAyurvedicMedicines: {
+    src: "/images/hero-ayurvedic-medicines.webp",
+    alt: "Conceptual still life of Ayurvedic herbs, a stone mortar and pestle, brass vessels and medicinal oils beside a sunlit window",
+  },
+  heroAyurvedaPrep: {
+    src: "/images/hero-ayurveda-prep.webp",
+    alt: "Traditional Kerala Ayurvedic preparation on dark teakwood with brass mortar and pestle, cotton Kizhi poultice bundles, amber Kashayam bottles, and fresh medicinal herbs",
+  },
   hero: {
     src: "/images/hero-bhukum.webp",
     alt: "Lush green lawn, red-brick Mangalore-tiled cottages, black garden lamps, and palm trees with Bhukum hills in the background",

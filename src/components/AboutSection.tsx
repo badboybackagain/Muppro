@@ -117,34 +117,31 @@ export function AboutSection() {
           {/* Left Editorial Narrative */}
           <div className="lg:col-span-6">
             <p className="about-reveal text-xs font-semibold uppercase tracking-[0.26em] text-clay">
-              About MUPPRA Retreat
+              About MUPPRA
             </p>
             <h2 className="about-reveal mt-4 font-serif text-4xl font-normal leading-[1.1] text-forest sm:text-5xl lg:text-[3.4rem]">
-              More than a stay—{" "}
-              <span className="italic text-clay">
-                a sanctuary rooted in Ayurveda.
-              </span>
+              Rooted in Ayurveda.{" "}
+              <span className="italic text-clay">Surrounded by Nature.</span>
             </h2>
 
             <div className="about-reveal mt-5 space-y-4 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
               <p>
-                Set across 25–27 lush acres in Khatpewadi, Bhukum—just 20 minutes
-                from Chandni Chowk—MUPPRA blends peaceful cottages, flat garden
-                walks, our 100+ cow Goshala, and nourishing Pathyam meals.
+                MUPPRA brings together authentic Ayurvedic traditions, peaceful
+                surroundings and mindful living. Alongside its established
+                Ayurvedic healthcare services, the Bhukum campus offers an
+                environment for rest, residential stays and meaningful wellness
+                experiences.
               </p>
-              <p>
-                While{" "}
+              <p className="text-sm">
+                Looking for clinical consultations or medical treatment details?{" "}
                 <a
                   href={RETREAT_BRAND.hospitalWebsiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-forest underline decoration-clay/45 underline-offset-4 transition-colors hover:text-clay"
                 >
-                  muppra.com
-                </a>{" "}
-                serves clinical consultations and hospital treatments, our Bhukum
-                retreat welcomes families and wellness seekers for restful stays
-                and traditional rejuvenation.
+                  Visit MUPPRA Kerala Ayurvedic Hospital (muppra.com) →
+                </a>
               </p>
             </div>
 
@@ -170,16 +167,16 @@ export function AboutSection() {
 
             <div className="about-reveal mt-8 flex flex-wrap items-center gap-4">
               <a
-                href="#senior-retreat"
+                href="#stay"
                 onClick={(e) => {
                   e.preventDefault();
                   document
-                    .getElementById("senior-retreat")
+                    .getElementById("stay")
                     ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-olive"
               >
-                Explore Senior Wellness Stays
+                Explore Wellness Stays
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>

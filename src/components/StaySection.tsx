@@ -60,11 +60,10 @@ export function StaySection({ onEnquirePreset }: StaySectionProps) {
 
         gsap.fromTo(
           ".stay-image-clip",
-          { clipPath: "inset(0% 10% 0% 0%)" },
+          { clipPath: "inset(0% 100% 0% 0%)" },
           {
             clipPath: "inset(0% 0% 0% 0%)",
             duration: 1.2,
-            stagger: 0.18,
             ease: "power3.out",
             scrollTrigger: {
               trigger: ".stay-visuals",
@@ -73,6 +72,19 @@ export function StaySection({ onEnquirePreset }: StaySectionProps) {
             },
           }
         );
+
+        gsap.from(".stay-feature > *", {
+          y: 18,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".stay-feature",
+            start: "top 85%",
+            once: true,
+          },
+        });
       });
     }, sectionRef);
 
@@ -177,22 +189,17 @@ export function StaySection({ onEnquirePreset }: StaySectionProps) {
             </h2>
           </div>
 
-          <p className="stay-reveal max-w-md text-sm leading-relaxed text-ivory/80 sm:text-base">
-            Clean air-conditioned cottages and balcony rooms beside open lawns
-            and Pathyam dining. Contact our Bhukum desk to confirm room access
-            and tariff meal inclusions.
-          </p>
         </div>
 
         {/* Visual Editorial Spread */}
-        <div className="stay-visuals mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="stay-image-clip group relative overflow-hidden bg-forest-deep lg:col-span-8">
-            <div className="relative aspect-[16/10] w-full">
+        <div className="stay-visuals mt-8 grid grid-cols-1 items-center gap-7 sm:mt-12 lg:grid-cols-[11fr_9fr] lg:gap-10 xl:gap-14">
+          <div className="stay-image-clip group relative overflow-hidden bg-forest-deep lg:self-stretch">
+            <div className="relative aspect-[16/10] w-full lg:h-full lg:aspect-auto lg:min-h-[28rem]">
               <Image
                 src={RETREAT_IMAGES.stayInterior.src}
                 alt={RETREAT_IMAGES.stayInterior.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 65vw"
+                sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw"
                 className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-transparent to-transparent" />
@@ -201,7 +208,7 @@ export function StaySection({ onEnquirePreset }: StaySectionProps) {
                   <span className="text-[10px] uppercase tracking-[0.24em] text-sage">
                     Bhukum Campus · Real Cottages
                   </span>
-                  <p className="mt-1 font-serif text-2xl text-ivory">
+                  <p className="mt-1 font-serif text-xl text-ivory sm:text-2xl">
                     Red-brick cottages along manicured garden lawns
                   </p>
                 </div>
@@ -209,25 +216,40 @@ export function StaySection({ onEnquirePreset }: StaySectionProps) {
             </div>
           </div>
 
-          <div className="stay-image-clip group relative overflow-hidden bg-forest-deep lg:col-span-4">
-            <div className="relative aspect-[3/4] h-full w-full">
-              <Image
-                src={RETREAT_IMAGES.stayVeranda.src}
-                alt={RETREAT_IMAGES.stayVeranda.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 32vw"
-                className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-sage">
-                  Heritage Interiors
-                </span>
-                <p className="mt-1 font-serif text-xl text-ivory">
-                  Carved Kerala teak &amp; quiet guest lounge
-                </p>
-              </div>
-            </div>
+          <div className="stay-feature max-w-xl">
+            <p className="text-[11px] font-semibold uppercase leading-relaxed tracking-[0.2em] text-sage">
+              A meaningful break for every generation
+            </p>
+            <h3 className="mt-3 font-serif text-4xl font-normal leading-[1.06] text-ivory sm:text-5xl lg:text-[2.65rem] xl:text-5xl">
+              Your Holiday.{" "}
+              <span className="block italic text-cream">Their Peaceful Retreat.</span>
+            </h3>
+            <p className="mt-5 text-base leading-relaxed text-ivory/85">
+              Planning a holiday with your family? If your parents prefer a
+              quieter getaway, let them enjoy a refreshing retreat of their own
+              at MUPPRA.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-ivory/85">
+              Surrounded by nature, peaceful accommodation, traditional meals
+              and available Ayurvedic wellness experiences, they can relax and
+              enjoy meaningful moments at their own pace.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-sage">
+              For independent short-term stays, the MUPPRA team will confirm
+              whether the stay suits your parents? individual needs.
+            </p>
+            <button
+              type="button"
+              onClick={() =>
+                onEnquirePreset?.({
+                  planningFor: "My Parents",
+                  enquiryType: "Senior Citizen Relaxation Stay",
+                })
+              }
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:bg-cream sm:w-auto"
+            >
+              Enquire About a Stay
+            </button>
           </div>
         </div>
 

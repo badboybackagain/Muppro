@@ -12,7 +12,6 @@ import {
 import { getGsap } from "@/lib/gsap";
 import {
   EnquiryPreset,
-  RETREAT_CONTACT,
   RETREAT_IMAGES,
   SENIOR_RETREAT_OFFERINGS,
 } from "@/data/retreat";
@@ -66,29 +65,48 @@ export function SeniorWellnessSection({
   }, []);
 
   const ctaButtons = (
-    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+      <button
+        type="button"
+        onClick={() =>
+          onEnquirePreset({
+            enquiryType: "Family Wellness Retreat",
+            sourceLabel: "Restorative Wellness — Plan Your Stay",
+          })
+        }
+        className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-olive sm:w-auto"
+      >
+        <span>Plan Your Stay</span>
+        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </button>
+
+      <a
+        href="#stay"
+        onClick={(e) => {
+          e.preventDefault();
+          document
+            .getElementById("stay")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-forest/25 bg-cream px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:border-forest hover:bg-sage/35 sm:w-auto"
+      >
+        <span>Explore Wellness Stays</span>
+      </a>
+
       <button
         type="button"
         onClick={() =>
           onEnquirePreset({
             planningFor: "My Parents",
             enquiryType: "Senior Citizen Relaxation Stay",
-            sourceLabel: "Senior Wellness Section",
+            sourceLabel: "Restorative Wellness — Enquire Availability",
           })
         }
-        className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-ivory transition-colors hover:bg-olive sm:w-auto"
-      >
-        <span>Enquire About a Wellness Stay</span>
-        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </button>
-
-      <a
-        href={RETREAT_CONTACT.bhukumPhones[0].href}
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-forest/25 bg-cream px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-forest transition-colors hover:border-forest hover:bg-sage/35 sm:w-auto"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-forest/25 bg-transparent px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:border-forest hover:bg-cream sm:w-auto"
       >
         <Phone className="h-3.5 w-3.5" />
-        <span>Speak With Our Team</span>
-      </a>
+        <span>Enquire About Availability</span>
+      </button>
     </div>
   );
 
@@ -150,16 +168,18 @@ export function SeniorWellnessSection({
             </div>
 
             <h2 className="senior-reveal mt-3 font-serif text-4xl font-normal leading-[1.08] text-forest sm:text-5xl lg:text-[3.3rem]">
-              Relax, Rejuvenate and{" "}
-              <span className="italic text-clay">Rediscover Peace.</span>
+              A Stay That Restores{" "}
+              <span className="italic text-clay">Balance.</span>
             </h2>
 
             <div className="senior-reveal mt-5 space-y-3.5 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
               <p>
-                Every generation deserves time suited to its own rhythm. Whether
-                planning a family break or arranging an independent stay for
-                senior parents while loved ones travel, guests enjoy quiet
-                greenery, Pathyam food, and gentle Ayurvedic wellness in Bhukum.
+                Take a meaningful break from everyday life in a peaceful
+                environment surrounded by nature, Ayurvedic traditions and
+                mindful living. Discover comfortable stays and wellness
+                experiences suited to different generations—including calm
+                short-term stays for senior citizens and family members seeking
+                a quiet pause.
               </p>
             </div>
 

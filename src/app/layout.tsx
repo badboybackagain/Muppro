@@ -24,19 +24,19 @@ export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
     default:
-      "MUPPRA Nature Retreat | Ayurvedic Wellness & Nature Stay Near Pune",
-    template: "%s | MUPPRA Nature Retreat",
+      "MUPPRA | Authentic Ayurvedic Healthcare & Peaceful Nature Retreat Near Pune",
+    template: "%s | MUPPRA Ayurvedic Retreat",
   },
   description:
-    "Discover MUPPRA, a peaceful, family-oriented Ayurvedic wellness and nature retreat in Bhukum near Pune—offering quiet AC cottages, Ayurvedic wellness experiences, a 100+ cow Goshala, Pathyam vegetarian food, and serene natural surroundings.",
+    "Rooted in authentic Ayurvedic healthcare and healing traditions in Bhukum near Pune, MUPPRA pairs personalised wellness care with peaceful residential cottages, a 100+ cow Goshala, Pathyam vegetarian food, and serene greenery.",
   keywords: [
     "Ayurvedic wellness retreat near Pune",
+    "Ayurvedic healthcare and nature retreat",
+    "MUPPRA Bhukum Pune",
+    "Ayurvedic rejuvenation stay near Pune",
     "Family wellness retreat near Pune",
     "Peaceful nature stay Bhukum",
-    "Ayurvedic rejuvenation stay near Pune",
-    "Relaxation stay near Pune",
     "Goshala experience near Pune",
-    "Wellness retreat for parents near Pune",
     "Pathyam Satvik dining Bhukum",
   ],
   ...(siteUrl ? { alternates: { canonical: "/" } } : {}),
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     ...(siteUrl ? { url: `${siteUrl}/` } : {}),
     siteName: "MUPPRA Ayurvedic Wellness & Nature Retreat",
-    title: "MUPPRA — A Peaceful Retreat for Every Generation.",
+    title: "MUPPRA — Not a Spa. Not a Resort. A Place for Healing.",
     description:
-      "A calm, family-oriented Ayurvedic wellness and nature retreat in Bhukum, Pune—featuring peaceful cottages, traditional wellness sessions, a 100+ cow Goshala, and Pathyam vegetarian dining.",
+      "Authentic Ayurvedic traditions, qualified practitioners, peaceful residential stays, Goshala stillness, and Pathyam vegetarian dining in Bhukum, Pune.",
     ...(siteUrl
       ? {
           images: [
