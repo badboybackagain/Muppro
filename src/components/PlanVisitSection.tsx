@@ -49,6 +49,7 @@ export function PlanVisitSection({
   );
   const [guestsCount, setGuestsCount] = useState("");
   const [notes, setNotes] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [submitState, setSubmitState] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -105,6 +106,11 @@ export function PlanVisitSection({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitState === "submitting") return;
+
+    if (honeypot.trim() !== "") {
+      setSubmitState("success");
+      return;
+    }
 
     setSubmitState("submitting");
     setErrorMessage("");
@@ -237,6 +243,23 @@ export function PlanVisitSection({
             </h3>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              {/* Honeypot anti-spam trap (hidden from users & screen readers) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+              >
+                <label htmlFor="enquiry-website">Leave this field empty</label>
+                <input
+                  id="enquiry-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               {/* Row 1: Full Name & Mobile Number */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="min-w-0">
@@ -286,14 +309,14 @@ export function PlanVisitSection({
                 </div>
               </div>
 
-              {/* Row 2: Optional Email & Planning a Stay For */}
+              {/* Row 2: Optional Email & Planning Stay For */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="min-w-0">
                   <label
                     htmlFor="enquiry-email"
-                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                    className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    Email Address (Optional)
+                    Email (Optional)
                   </label>
                   <input
                     id="enquiry-email"
@@ -306,16 +329,16 @@ export function PlanVisitSection({
                       if (submitState !== "idle") setSubmitState("idle");
                     }}
                     placeholder="name@example.com"
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                    className="mt-1.5 h-[42px] w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
                   />
                 </div>
 
                 <div className="min-w-0">
                   <label
                     htmlFor="enquiry-planning-for"
-                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                    className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    Planning a Stay For
+                    Planning Stay For
                   </label>
                   <div className="relative mt-1.5">
                     <select
@@ -326,7 +349,7 @@ export function PlanVisitSection({
                         onPlanningForChange(e.target.value);
                         if (submitState !== "idle") setSubmitState("idle");
                       }}
-                      className="w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2.5 pl-3.5 pr-10 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                      className="h-[42px] w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2 pl-3.5 pr-10 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
                     >
                       {PLANNING_FOR_OPTIONS.map((option) => (
                         <option key={option} value={option}>
@@ -362,46 +385,66 @@ export function PlanVisitSection({
                 </div>
               )}
 
-              {/* Row 3: Type of Enquiry */}
-              <div className="min-w-0">
-                <label
-                  htmlFor="enquiry-type"
-                  className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
-                >
-                  Type of Enquiry
-                </label>
-                <div className="relative mt-1.5">
-                  <select
-                    id="enquiry-type"
-                    name="enquiryType"
-                    value={enquiryType}
-                    onChange={(e) => {
-                      onEnquiryTypeChange(e.target.value);
-                      if (submitState !== "idle") setSubmitState("idle");
-                    }}
-                    className="w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2.5 pl-3.5 pr-10 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
+              {/* Row 3: Type of Enquiry & Number of Guests */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="enquiry-type"
+                    className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    {ENQUIRY_TYPE_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
+                    Type of Enquiry
+                  </label>
+                  <div className="relative mt-1.5">
+                    <select
+                      id="enquiry-type"
+                      name="enquiryType"
+                      value={enquiryType}
+                      onChange={(e) => {
+                        onEnquiryTypeChange(e.target.value);
+                        if (submitState !== "idle") setSubmitState("idle");
+                      }}
+                      className="h-[42px] w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2 pl-3.5 pr-10 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                    >
+                      {ENQUIRY_TYPE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
+                    />
+                  </div>
+                </div>
+
+                <div className="min-w-0">
+                  <label
+                    htmlFor="enquiry-guests"
+                    className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                  >
+                    Number of Guests
+                  </label>
+                  <input
+                    id="enquiry-guests"
+                    name="guests"
+                    type="text"
+                    value={guestsCount}
+                    onChange={(e) => setGuestsCount(e.target.value)}
+                    placeholder="e.g. 2 Adults"
+                    className="mt-1.5 h-[42px] w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
 
-              {/* Row 4: Preferred Arrival Date, Expected Stay Duration, Guests */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {/* Row 4: Arrival Date & Expected Duration */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="min-w-0">
                   <label
                     htmlFor="enquiry-arrival-date"
-                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                    className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
-                    Preferred Arrival Date
+                    Arrival Date
                   </label>
                   <input
                     id="enquiry-arrival-date"
@@ -409,14 +452,14 @@ export function PlanVisitSection({
                     type="date"
                     value={arrivalDate}
                     onChange={(e) => setArrivalDate(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                    className="mt-1.5 h-[42px] w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
                   />
                 </div>
 
                 <div className="min-w-0">
                   <label
                     htmlFor="enquiry-duration"
-                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
+                    className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
                   >
                     Expected Duration
                   </label>
@@ -426,7 +469,7 @@ export function PlanVisitSection({
                       name="stayDuration"
                       value={stayDuration}
                       onChange={(e) => setStayDuration(e.target.value)}
-                      className="w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2.5 pl-3.5 pr-9 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
+                      className="h-[42px] w-full appearance-none rounded-xl border border-ink/15 bg-cream py-2 pl-3.5 pr-9 text-base text-ink transition-colors focus:border-forest focus:outline-none sm:text-sm"
                     >
                       {STAY_DURATION_OPTIONS.map((option) => (
                         <option key={option} value={option}>
@@ -439,24 +482,6 @@ export function PlanVisitSection({
                       className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-secondary"
                     />
                   </div>
-                </div>
-
-                <div className="min-w-0">
-                  <label
-                    htmlFor="enquiry-guests"
-                    className="block text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary"
-                  >
-                    Number of Guests
-                  </label>
-                  <input
-                    id="enquiry-guests"
-                    name="guests"
-                    type="text"
-                    value={guestsCount}
-                    onChange={(e) => setGuestsCount(e.target.value)}
-                    placeholder="e.g. 2 Parents"
-                    className="mt-1.5 w-full rounded-xl border border-ink/15 bg-cream px-3.5 py-2.5 text-base text-ink placeholder:text-ink-secondary/55 transition-colors focus:border-forest focus:outline-none sm:text-sm"
-                  />
                 </div>
               </div>
 
