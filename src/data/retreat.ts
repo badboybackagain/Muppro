@@ -115,6 +115,12 @@ export function buildWhatsAppUrl(customMessage?: string): string {
   )}`;
 }
 
+export const RETREAT_VIDEOS = {
+  cottagesTour: "/videos/bhukum-cottages-tour.webm",
+  campusWalk: "/videos/bhukum-campus-walk.webm",
+  seniorRetreat: "/videos/bhukum-senior-retreat.webm",
+} as const;
+
 /**
  * Visual asset registry prioritizing authentic MUPPRA Bhukum property photography
  * and compressed on-campus video reels alongside select atmospheric retreat imagery.
@@ -386,7 +392,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: "Wooden cottage with tiled roof and outdoor seating deck at MUPPRA Bhukum",
     aspect: "portrait",
     spanClass: "md:col-span-4 md:row-span-2",
-    videoSrc: "/videos/bhukum-cottages-tour.mp4",
+    videoSrc: RETREAT_VIDEOS.cottagesTour,
   },
   {
     id: "g-video-campus",
@@ -398,7 +404,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: "Bamboo-lined sunlit garden pathway inside the Bhukum campus",
     aspect: "portrait",
     spanClass: "md:col-span-4 md:row-span-2",
-    videoSrc: "/videos/bhukum-campus-walk.mp4",
+    videoSrc: RETREAT_VIDEOS.campusWalk,
   },
   {
     id: "g-video-senior",
@@ -410,7 +416,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: "Senior parents walking happily along the lamp-lit brick cottage pathway at sunset",
     aspect: "portrait",
     spanClass: "md:col-span-4 md:row-span-2",
-    videoSrc: "/videos/bhukum-senior-retreat.mp4",
+    videoSrc: RETREAT_VIDEOS.seniorRetreat,
   },
   {
     id: "g-dining",

@@ -91,7 +91,7 @@ export function Navbar() {
               alt="MUPPRA official logo"
               width={640}
               height={586}
-              className="h-9 w-auto object-contain sm:h-11"
+              className="h-11 w-auto object-contain sm:h-14"
               priority
             />
           </a>

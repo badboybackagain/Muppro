@@ -53,17 +53,28 @@ function getFilteredSpan(
 
 export function GallerySection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [videoError, setVideoError] = useState(false);
+  const [videoRetryKey, setVideoRetryKey] = useState(0);
 
   const filteredItems =
     activeCategory === "All"
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
-  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const closeLightbox = useCallback(() => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+    setVideoError(false);
+    setLightboxIndex(null);
+  }, []);
 
   const showPrev = useCallback(() => {
+    setVideoError(false);
     setLightboxIndex((prev) =>
       prev === null
         ? null
@@ -72,6 +83,7 @@ export function GallerySection() {
   }, [filteredItems.length]);
 
   const showNext = useCallback(() => {
+    setVideoError(false);
     setLightboxIndex((prev) =>
       prev === null ? null : (prev + 1) % filteredItems.length
     );
@@ -261,16 +273,39 @@ export function GallerySection() {
             {/* Image or Compressed Campus Video Frame */}
             <div className="relative h-[62vh] w-full overflow-hidden bg-forest sm:h-[70vh]">
               {activeLightboxItem.videoSrc ? (
-                <video
-                  key={activeLightboxItem.videoSrc}
-                  src={activeLightboxItem.videoSrc}
-                  poster={activeLightboxItem.image}
-                  preload="metadata"
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full object-contain"
-                />
+                videoError ? (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center text-ivory">
+                    <p className="font-serif text-2xl">
+                      Unable to load this video right now.
+                    </p>
+                    <p className="max-w-md text-sm text-ivory/75">
+                      Please check your connection or retry playback.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setVideoError(false);
+                        setVideoRetryKey((k) => k + 1);
+                      }}
+                      className="rounded-full bg-ivory px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-cream"
+                    >
+                      Retry Video
+                    </button>
+                  </div>
+                ) : (
+                  <video
+                    ref={videoRef}
+                    key={`${activeLightboxItem.videoSrc}-${videoRetryKey}`}
+                    src={activeLightboxItem.videoSrc}
+                    poster={activeLightboxItem.image}
+                    preload="none"
+                    controls
+                    autoPlay
+                    playsInline
+                    onError={() => setVideoError(true)}
+                    className="h-full w-full object-contain"
+                  />
+                )
               ) : (
                 <Image
                   src={activeLightboxItem.image}
