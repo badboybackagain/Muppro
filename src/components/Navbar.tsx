@@ -382,10 +382,11 @@ export function Navbar() {
           onMouseLeave={scheduleCloseServicesMenu}
           className={`absolute inset-x-0 top-full hidden pt-2 transition-all duration-200 ${
             servicesMenuOpen
-              ? "lg:block pointer-events-auto translate-y-0 opacity-100"
-              : "lg:hidden pointer-events-none -translate-y-2 opacity-0"
+              ? "lg:block pointer-events-auto visible translate-y-0 opacity-100"
+              : "lg:hidden pointer-events-none invisible -translate-y-2 opacity-0"
           }`}
           aria-hidden={!servicesMenuOpen}
+          inert={!servicesMenuOpen}
         >
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
             <div className="grid grid-cols-12 overflow-hidden rounded-2xl border border-ink/10 bg-ivory shadow-[0_24px_64px_rgba(11,33,21,0.28)]">
@@ -460,10 +461,11 @@ export function Navbar() {
       <div
         className={`fixed inset-0 z-40 overflow-y-auto bg-forest text-ivory transition-all duration-500 lg:hidden ${
           mobileOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
+            ? "pointer-events-auto visible opacity-100"
+            : "pointer-events-none invisible opacity-0"
         }`}
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <div className="flex min-h-full flex-col justify-between px-7 pb-10 pt-28">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">

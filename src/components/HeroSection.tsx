@@ -438,6 +438,7 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
                   contentRefs.current[idx] = el;
                 }}
                 aria-hidden={!isActive}
+                inert={!isActive}
                 className={`col-start-1 row-start-1 flex flex-col justify-center ${
                   isActive ? "pointer-events-auto z-10" : "pointer-events-none z-0"
                 }`}
