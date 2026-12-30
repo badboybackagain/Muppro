@@ -165,7 +165,7 @@ export function PlanVisitSection({
     <section
       id="plan-visit"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-forest-deep py-14 text-ivory sm:py-20 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-forest-deep py-14 text-ivory sm:py-16 lg:py-20"
     >
       {/* Atmospheric Backdrop */}
       <div className="pointer-events-none absolute inset-0">
@@ -190,7 +190,7 @@ export function PlanVisitSection({
 
             <h2 className="plan-reveal mt-3 font-serif text-3xl font-normal leading-[1.08] text-ivory sm:mt-4 sm:text-5xl">
               Step into stillness.{" "}
-              <span className="italic text-sage">
+              <span className="italic text-clay-light">
                 Plan your wellness stay.
               </span>
             </h2>

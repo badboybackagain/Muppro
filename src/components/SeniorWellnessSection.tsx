@@ -114,7 +114,7 @@ export function SeniorWellnessSection({
     <section
       id="senior-retreat"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-ivory py-10 text-ink sm:py-20 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-ivory py-10 text-ink sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">

@@ -53,7 +53,7 @@ export function DiningSection() {
     <section
       id="dining"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-ivory py-14 sm:py-20 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-ivory py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Top Editorial Row */}

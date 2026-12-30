@@ -52,6 +52,39 @@ export interface EnquiryPreset {
   sourceLabel?: string;
 }
 
+export interface ServiceItem {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  purpose: string;
+  duration: string;
+  benefits: string[];
+  image: string;
+  alt: string;
+  defaultEnquiryType: string;
+}
+
+export interface ServiceCategory {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  featuredImage: string;
+  featuredAlt: string;
+  services: ServiceItem[];
+}
+
+export interface WellnessPackagePoster {
+  id: string;
+  title: string;
+  duration: string;
+  occupancy: string;
+  summary: string;
+  image: string;
+  alt: string;
+}
+
 export const RETREAT_BRAND = {
   name: "MUPPRA",
   tagline: "Ayurvedic Wellness & Nature Retreat",
@@ -66,6 +99,7 @@ export const RETREAT_BRAND = {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "#home", id: "home" },
   { label: "About", href: "#about", id: "about" },
+  { label: "Services", href: "#services", id: "services" },
   { label: "Stay", href: "#stay", id: "stay" },
   { label: "Experiences", href: "#experiences", id: "experiences" },
   { label: "Gallery", href: "#gallery", id: "gallery" },
@@ -126,6 +160,14 @@ export const RETREAT_VIDEOS = {
  * and compressed on-campus video reels alongside select atmospheric retreat imagery.
  */
 export const RETREAT_IMAGES = {
+  heroKeralaSanctuary: {
+    src: "/images/hero-kerala-sanctuary.webp",
+    alt: "Sunlit traditional Kerala Nalukettu courtyard pavilion surrounded by lush tropical emerald greenery, palms, carved teak pillars, brass lamps, and misty morning hills",
+  },
+  heroTreatmentRoom: {
+    src: "/images/hero-ayurveda-room.webp",
+    alt: "Serene traditional Kerala Ayurvedic treatment room with handcrafted teakwood Droni, shaded wooden veranda pillars, timber louvers, and peaceful green foliage",
+  },
   heroAyurvedicMedicines: {
     src: "/images/hero-ayurvedic-medicines.webp",
     alt: "Conceptual still life of Ayurvedic herbs, a stone mortar and pestle, brass vessels and medicinal oils beside a sunlit window",
@@ -633,5 +675,362 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "How can I enquire about availability and pricing?",
     answer:
       "Fill in the Stay Enquiry form below (which routes straight to our team) or speak directly with our Bhukum desk on +91 91756 92255 / +91 91757 92255 or WhatsApp +91 94049 92255. Our team will share current room tariffs, meal inclusions, and available wellness sessions.",
+  },
+];
+
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
+  {
+    id: "panchakarma-treatments",
+    code: "A",
+    title: "Panchakarma & Ayurvedic Treatments",
+    subtitle:
+      "Classical Kerala Panchakarma purification and physician-guided traditional therapies following personal consultation.",
+    featuredImage: "/images/hero-ayurveda-hospital-banner.webp",
+    featuredAlt:
+      "Traditional Kerala red-brick and Mangalore-tiled Ayurvedic wing illustration",
+    services: [
+      {
+        id: "panchakarma-treatments-core",
+        name: "Panchakarma Treatments",
+        category: "Panchakarma & Ayurvedic Treatments",
+        description:
+          "Classical five-fold Kerala Ayurveda purification (Shodhana) guided by qualified B.A.M.S. physicians after personal examination.",
+        purpose:
+          "Supports internal cleansing and overall physical and mental well-being.",
+        duration: "As advised after physician consultation",
+        benefits: [
+          "Personalised assessment by B.A.M.S. physicians",
+          "Herbs and oils prepared in Kerala",
+          "Guided Poorvakarma, Pradhana & Paschat karma care",
+        ],
+        image: "/images/hero-ayurveda-room.webp",
+        alt: "Traditional Kerala Ayurvedic treatment room with carved teakwood Droni table",
+        defaultEnquiryType: "Ayurvedic Wellness Stay",
+      },
+      {
+        id: "14-day-panchakarma",
+        name: "14-Day Panchakarma Programme",
+        category: "Panchakarma & Ayurvedic Treatments",
+        description:
+          "Structured 14-day Panchakarma option alongside MUPPRA's classical 21 to 35-day rejuvenation programmes, tailored on physician review.",
+        purpose:
+          "Provides dedicated time for preparatory, main cleansing, and post-therapy care.",
+        duration: "14 Days (or 21–35 days as advised)",
+        benefits: [
+          "Supervised by qualified B.A.M.S. doctors",
+          "Paired with balanced diet and daily routine",
+          "Availability & suitability confirmed on enquiry",
+        ],
+        image: "/images/hero-ayurvedic-medicines.webp",
+        alt: "Ayurvedic medicinal oils, herbs, and brass vessels in natural daylight",
+        defaultEnquiryType: "Ayurvedic Wellness Stay",
+      },
+      {
+        id: "full-body-rejuvenation-a",
+        name: "Full Body Rejuvenation",
+        category: "Panchakarma & Ayurvedic Treatments",
+        description:
+          "Traditional Abhyangam synchronised herbal oil therapy and herbal steam sessions.",
+        purpose:
+          "Supports physical relaxation and whole-body rejuvenation.",
+        duration: "Single sessions or 1 to 3-day packages",
+        benefits: [
+          "Synchronised Abhyangam with medicated herbal oils",
+          "Available with 1, 2 & 3-day wellness packages",
+          "Performed by trained Kerala therapists",
+        ],
+        image: "/images/hero-ayurveda-room.webp",
+        alt: "Traditional Kerala Ayurvedic Droni treatment table for Abhyangam therapy",
+        defaultEnquiryType: "Ayurvedic Wellness Stay",
+      },
+      {
+        id: "detoxification-cleansing",
+        name: "Detoxification and Body Cleansing",
+        category: "Panchakarma & Ayurvedic Treatments",
+        description:
+          "Classical Shodhana cleansing procedures preceded by Snehanam (oleation) and Swedanam (sudation) under medical supervision.",
+        purpose:
+          "Helps clear accumulated metabolic toxins and restore digestive balance.",
+        duration: "As advised after physician consultation",
+        benefits: [
+          "Follows classical Charaka & Sushruta traditions",
+          "Supported by balanced Pathyam diet guidance",
+          "Tailored to individual constitution",
+        ],
+        image: "/images/hero-ayurvedic-medicines.webp",
+        alt: "Traditional brass vessel, medicinal herbs, and Ayurvedic taila bottles",
+        defaultEnquiryType: "Ayurvedic Wellness Stay",
+      },
+      {
+        id: "specialised-ayurvedic-therapies",
+        name: "Specialised Ayurvedic Therapies",
+        category: "Panchakarma & Ayurvedic Treatments",
+        description:
+          "Focused classical procedures including Shirodhara and Patra Pottali massage selected to suit individual needs.",
+        purpose:
+          "Supports relief from stress, headaches, and joint or bone discomfort.",
+        duration: "Individual session or package add-on",
+        benefits: [
+          "Shirodhara for mental fatigue & tension headaches",
+          "Pottali massage for joint and bone-related comfort",
+          "Suitability confirmed prior to scheduling",
+        ],
+        image: "/images/hero-ayurveda-prep.webp",
+        alt: "Tied cotton Pottali herbal poultices, medicinal oils, and brass mortar",
+        defaultEnquiryType: "Ayurvedic Wellness Stay",
+      },
+    ],
+  },
+  {
+    id: "chronic-disease-management",
+    code: "B",
+    title: "Chronic Disease Management",
+    subtitle:
+      "Physician-led Ayurvedic care protocols rooted in MUPPRA's clinical practice (full clinical details at muppra.com).",
+    featuredImage: "/images/hero-ayurvedic-medicines.webp",
+    featuredAlt:
+      "Ayurvedic medicinal herbs, stone mortar and pestle, and amber taila bottles",
+    services: [
+      {
+        id: "psoriasis-protocol",
+        name: "Psoriasis Treatment Protocol",
+        category: "Chronic Disease Management",
+        description:
+          "Herbal Ayurvedic care for psoriasis and eczema, initiated after consultation with MUPPRA's physician team led by Dr. Syam Bhargavan.",
+        purpose:
+          "Supports long-term skin comfort through herbal medication and prescribed precautions.",
+        duration: "Assessed individually by MUPPRA physicians",
+        benefits: [
+          "Initial consultation with Dr. Syam Bhargavan's team",
+          "Herbal treatment tailored to psoriasis type",
+          "Full clinical details available at muppra.com",
+        ],
+        image: "/images/hero-ayurvedic-medicines.webp",
+        alt: "Ayurvedic medicinal herbs, turmeric, and herbal oil bottles",
+        defaultEnquiryType: "General Enquiry",
+      },
+      {
+        id: "chronic-skin-management",
+        name: "Chronic Skin Disease Management",
+        category: "Chronic Disease Management",
+        description:
+          "Natural herbal Ayurvedic remedies for chronic skin concerns and eczema following physician evaluation.",
+        purpose:
+          "Addresses recurring skin conditions using traditional herbal formulations.",
+        duration: "As advised after physician consultation",
+        benefits: [
+          "Natural, time-tested herbal preparations",
+          "Personalised assessment of medical history",
+          "Availability confirmed on enquiry",
+        ],
+        image: "/images/hero-ayurveda-prep.webp",
+        alt: "Herbal medicinal bottles and botanical preparation table",
+        defaultEnquiryType: "General Enquiry",
+      },
+      {
+        id: "disc-correction-protocol",
+        name: "Disc Correction Protocol",
+        category: "Chronic Disease Management",
+        description:
+          "Ayurvedic care for backache, lumbago, and prolapsed disc using therapies such as Abhyanga, Basti, and Kati Vasti.",
+        purpose:
+          "Helps relieve lower-back discomfort and support spinal comfort as advised by a physician.",
+        duration: "Typically 14–28 days (Kati Vasti) on evaluation",
+        benefits: [
+          "Includes Kati Vasti, Abhyanga, Basti & Dhara",
+          "Planned according to depth of condition",
+          "Guided by MUPPRA Kerala Ayurveda doctors",
+        ],
+        image: "/images/hero-ayurveda-room.webp",
+        alt: "Traditional Kerala Ayurvedic Droni therapy room for back and spinal treatments",
+        defaultEnquiryType: "General Enquiry",
+      },
+      {
+        id: "chronic-musculoskeletal",
+        name: "Chronic Musculoskeletal Disorder Management",
+        category: "Chronic Disease Management",
+        description:
+          "Ayurvedic supportive therapies for arthritis, spondylitis, joint pain, and rheumatism tailored to individual mobility.",
+        purpose:
+          "Aims to ease joint discomfort and support everyday movement.",
+        duration: "As advised after physician consultation",
+        benefits: [
+          "Supports arthritis, spondylitis & joint concerns",
+          "Combines Pottali massage & internal care",
+          "Campus stay suitability confirmed on enquiry",
+        ],
+        image: "/images/hero-ayurveda-prep.webp",
+        alt: "Herbal Pottali poultices and medicated oils for joint care",
+        defaultEnquiryType: "General Enquiry",
+      },
+      {
+        id: "specialised-treatment-protocols",
+        name: "Specialised Ayurvedic Treatment Protocols",
+        category: "Chronic Disease Management",
+        description:
+          "Condition-specific care combining Shaman (oral Ayurvedic medicines) and Shodhan (Panchakarma) with diet and lifestyle advice.",
+        purpose:
+          "Provides safe, individualised care based on prakruti analysis and medical history.",
+        duration: "Customised after physician evaluation",
+        benefits: [
+          "Personalised prakruti and symptom evaluation",
+          "Combines Shaman & Shodhan methodologies",
+          "Coordinated with MUPPRA's clinical team",
+        ],
+        image: "/images/hero-ayurveda-hospital-banner.webp",
+        alt: "Traditional Kerala red-brick Ayurvedic clinical wing illustration",
+        defaultEnquiryType: "General Enquiry",
+      },
+    ],
+  },
+  {
+    id: "rejuvenation-wellness",
+    code: "C",
+    title: "Rejuvenation & Wellness",
+    subtitle:
+      "Preventive wellness, Rasayana care, yoga, meditation, and peaceful residential stays.",
+    featuredImage: "/images/real-cottage-lawns.webp",
+    featuredAlt:
+      "Red-brick cottages beside manicured green lawns and vintage garden lamps at MUPPRA Bhukum",
+    services: [
+      {
+        id: "full-body-rejuvenation-c",
+        name: "Full Body Rejuvenation",
+        category: "Rejuvenation & Wellness",
+        description:
+          "Whole-body Abhyangam and herbal steam sessions paired with peaceful rest and balanced meals.",
+        purpose:
+          "Supports physical relaxation and rejuvenation during short wellness stays.",
+        duration: "1 to 3-Day Wellness Packages",
+        benefits: [
+          "Available across 1, 2 & 3-day residential options",
+          "Includes Pathyam food & room accommodation",
+          "Performed by trained Kerala therapists",
+        ],
+        image: "/images/hero-ayurveda-room.webp",
+        alt: "Traditional Kerala Ayurvedic Droni treatment room for full body rejuvenation",
+        defaultEnquiryType: "Ayurvedic Wellness Stay",
+      },
+      {
+        id: "rasayana-therapies",
+        name: "Rasayana and Rejuvenation Therapies",
+        category: "Rejuvenation & Wellness",
+        description:
+          "Traditional Rasayana nourishment and revitalising therapies designed to rebuild tissue strength and energy.",
+        purpose:
+          "Supports long-term vitality and post-cleansing tissue nourishment.",
+        duration: "As advised on enquiry",
+        benefits: [
+          "Rooted in classical Paschat karma Rasayana",
+          "Paired with balanced diet & daily rhythm",
+          "Peaceful, alcohol-free campus setting",
+        ],
+        image: "/images/hero-ayurvedic-medicines.webp",
+        alt: "Traditional Rasayana herbs, brass vessel, and medicated oils",
+        defaultEnquiryType: "Ayurvedic Wellness Stay",
+      },
+      {
+        id: "stress-management-relaxation",
+        name: "Stress Management and Relaxation",
+        category: "Rejuvenation & Wellness",
+        description:
+          "Soothing Panchakarma therapies including Shirodhara and Tailadhara paired with tranquil garden surroundings.",
+        purpose:
+          "Helps calm the nervous system and relieve physical and mental stress.",
+        duration: "1 to 3-day packages or custom",
+        benefits: [
+          "Shirodhara & Tailadhara for deep relaxation",
+          "Quiet meditation spaces & shaded garden paths",
+          "Calm, non-commercial retreat atmosphere",
+        ],
+        image: "/images/exp-yoga-pavilion.webp",
+        alt: "Serene open-air meditation and relaxation pavilion surrounded by greenery",
+        defaultEnquiryType: "Short-Term Relaxation Stay",
+      },
+      {
+        id: "preventive-healthcare-programmes",
+        name: "Preventive Healthcare and Wellness Programmes",
+        category: "Rejuvenation & Wellness",
+        description:
+          "Holistic wellness stays integrating yoga, meditation, balanced diet, and nature connection.",
+        purpose:
+          "Encourages overall well-being and mindful daily habits.",
+        duration: "1 to 3-day packages or custom",
+        benefits: [
+          "Includes yoga, meditation & balanced diet",
+          "Suitable for families and wellness seekers",
+          "Supported by MUPPRA's hospitality desk",
+        ],
+        image: "/images/real-dining-hall.webp",
+        alt: "Sunlit Pathyam brick-and-wood dining hall overlooking Bhukum hills",
+        defaultEnquiryType: "Family Wellness Retreat",
+      },
+    ],
+  },
+];
+
+export const WELLNESS_PACKAGES: WellnessPackagePoster[] = [
+  {
+    id: "pkg-1day-abhyanga",
+    title: "1 Day Abhyanga Wellness",
+    duration: "1 Day",
+    occupancy: "Double Occupancy",
+    summary: "₹8,500 · Room, meals for 2 & evening Abhyanga therapy for 2.",
+    image: "/images/package-1day-abhyanga.webp",
+    alt: "Official MUPPRA 1 Day Ayurveda Wellness Package poster for double occupancy with Abhyanga therapy",
+  },
+  {
+    id: "pkg-1day-single",
+    title: "1 Day Ayurveda Package",
+    duration: "1 Day",
+    occupancy: "Single Occupancy",
+    summary: "₹9,000 · Room, Abhyangam & Steam (2), Shirodhara (1) & food.",
+    image: "/images/package-1day-single.webp",
+    alt: "Official MUPPRA 1 Day Single Occupancy Ayurveda Wellness Package rate poster",
+  },
+  {
+    id: "pkg-1day-double",
+    title: "1 Day Ayurveda Package",
+    duration: "1 Day",
+    occupancy: "Double Occupancy",
+    summary: "₹9,500 · Double room, Abhyangam & Steam (2), Shirodhara (1) & food.",
+    image: "/images/package-1day-double.webp",
+    alt: "Official MUPPRA 1 Day Double Occupancy Ayurveda Wellness Package rate poster",
+  },
+  {
+    id: "pkg-2day-single",
+    title: "2 Days Ayurveda Package",
+    duration: "2 Days",
+    occupancy: "Single Occupancy",
+    summary: "₹14,500 · 2-day stay, therapies, meals & complimentary herbal facial.",
+    image: "/images/package-2day-single.webp",
+    alt: "Official MUPPRA 2 Days Single Occupancy Ayurveda Wellness Package poster",
+  },
+  {
+    id: "pkg-2day-double",
+    title: "2 Days Ayurveda Package",
+    duration: "2 Days",
+    occupancy: "Double Occupancy",
+    summary: "₹17,500 · 2-day double room, 2-person food & therapies for 1 person.",
+    image: "/images/package-2day-double.webp",
+    alt: "Official MUPPRA 2 Days Double Occupancy Ayurveda Wellness Package poster",
+  },
+  {
+    id: "pkg-3day-single",
+    title: "3 Days Ayurveda Package",
+    duration: "3 Days",
+    occupancy: "Single Occupancy",
+    summary: "₹21,500 · 3-day stay, therapies, meals & complimentary herbal facial.",
+    image: "/images/package-3day-single.webp",
+    alt: "Official MUPPRA 3 Days Single Occupancy Ayurveda Wellness Package poster",
+  },
+  {
+    id: "pkg-3day-double",
+    title: "3 Days Ayurveda Package",
+    duration: "3 Days",
+    occupancy: "Double Occupancy",
+    summary: "₹26,000 · 3-day double room, 2-person food & therapies for 1 person.",
+    image: "/images/package-3day-double.webp",
+    alt: "Official MUPPRA 3 Days Double Occupancy Ayurveda Wellness Package poster",
   },
 ];

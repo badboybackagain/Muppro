@@ -8,6 +8,7 @@
   --bg-olive: #3a5e32;
   --bg-sage: #d9e4d3;
   --accent-clay: #b85622;
+  --accent-clay-light: #f3b67c;
   --accent-sage: #6f886b;
   --ink-primary: #14261c;
   --ink-secondary: #46574c;
@@ -24,23 +25,37 @@
   --color-olive: var(--bg-olive);
   --color-sage: var(--bg-sage);
   --color-clay: var(--accent-clay);
+  --color-clay-light: var(--accent-clay-light);
   --color-sage-muted: var(--accent-sage);
   --color-ink: var(--ink-primary);
   --color-ink-secondary: var(--ink-secondary);
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-poppins), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-cream);
   color: var(--ink-primary);
+  font-size: 16px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 14.5px;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 15.5px;
+  }
 }
 
 body {
   background-color: var(--bg-cream);
   color: var(--ink-primary);
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

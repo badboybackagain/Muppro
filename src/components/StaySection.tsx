@@ -172,7 +172,7 @@ export function StaySection({ onEnquirePreset }: StaySectionProps) {
     <section
       id="stay"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-forest py-14 text-ivory sm:py-20 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-forest py-14 text-ivory sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
@@ -183,7 +183,7 @@ export function StaySection({ onEnquirePreset }: StaySectionProps) {
             </p>
             <h2 className="stay-reveal mt-3 font-serif text-4xl font-normal leading-[1.08] text-ivory sm:text-5xl lg:text-[3.4rem]">
               Quiet rooms shaped for{" "}
-              <span className="italic text-sage">
+              <span className="italic text-clay-light">
                 rest &amp; natural calm.
               </span>
             </h2>

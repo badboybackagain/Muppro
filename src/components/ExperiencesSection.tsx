@@ -19,6 +19,7 @@ export function ExperiencesSection({
   const pinWrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const desktopTriggerRef = useRef<{ start: number; end: number } | null>(null);
 
   const [mobileSlide, setMobileSlide] = useState(0);
   const [animateSlide, setAnimateSlide] = useState(true);
@@ -40,8 +41,10 @@ export function ExperiencesSection({
           const wrapper = pinWrapperRef.current;
           if (!track || !wrapper) return;
 
-          const getDistance = () =>
-            Math.max(0, track.scrollWidth - wrapper.clientWidth + 48);
+          const getDistance = () => {
+            const innerWidth = Math.max(0, wrapper.clientWidth - 96);
+            return Math.max(0, track.scrollWidth - innerWidth);
+          };
 
           const tween = gsap.to(track, {
             x: () => -getDistance(),
@@ -53,12 +56,19 @@ export function ExperiencesSection({
               invalidateOnRefresh: true,
               end: () => `+=${getDistance()}`,
               onUpdate: (self) => {
+                desktopTriggerRef.current = { start: self.start, end: self.end };
                 if (progressRef.current) {
                   progressRef.current.style.transform = `scaleX(${self.progress})`;
                 }
               },
             },
           });
+          if (tween.scrollTrigger) {
+            desktopTriggerRef.current = {
+              start: tween.scrollTrigger.start,
+              end: tween.scrollTrigger.end,
+            };
+          }
 
           gsap.utils.toArray<HTMLElement>(".exp-panel-img").forEach((img) => {
             gsap.fromTo(
@@ -162,6 +172,17 @@ export function ExperiencesSection({
     );
   };
 
+  const stepDesktopTrack = (dir: "prev" | "next") => {
+    const trig = desktopTriggerRef.current;
+    if (!trig) return;
+    const step = (trig.end - trig.start) / Math.max(1, EXPERIENCES.length - 2);
+    const targetY = Math.max(
+      trig.start,
+      Math.min(trig.end, window.scrollY + (dir === "next" ? step : -step))
+    );
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
   return (
     <section
       id="experiences"
@@ -171,16 +192,16 @@ export function ExperiencesSection({
       {/* Desktop Pinned Container */}
       <div
         ref={pinWrapperRef}
-        className="mx-auto flex max-w-7xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[88vh] lg:px-12 lg:py-16"
+        className="mx-auto flex max-w-7xl flex-col justify-center px-5 py-14 sm:px-8 sm:py-16 lg:min-h-screen lg:px-12 lg:pb-6 lg:pt-20"
       >
         {/* Header Row */}
-        <div className="mb-8 flex flex-col justify-between gap-6 border-b border-ink/12 pb-6 sm:mb-10 sm:pb-8 lg:mb-12 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-ink/12 pb-4 sm:mb-8 sm:pb-5 lg:mb-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-clay">
               <Compass className="h-3.5 w-3.5" />
               <span>Retreat Experiences &amp; Slow Living</span>
             </div>
-            <h2 className="mt-3 font-serif text-4xl font-normal leading-[1.08] text-forest sm:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl font-normal leading-[1.08] text-forest sm:text-4xl lg:text-[2.65rem]">
               Traditional wellness,{" "}
               <span className="italic text-clay">
                 nature &amp; unhurried living.
@@ -188,7 +209,7 @@ export function ExperiencesSection({
             </h2>
           </div>
 
-          <div className="max-w-sm space-y-3">
+          <div className="max-w-sm space-y-2.5">
             <p className="text-sm leading-relaxed text-ink-secondary">
               Ayurvedic relaxation sessions on enquiry, our 100+ cow Goshala,
               flat 25-acre garden walks, restful cottages, Pathyam food, and
@@ -207,7 +228,7 @@ export function ExperiencesSection({
               <span>Enquire About Ayurvedic Sessions</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
-            {/* Desktop Scroll Progress Hairline */}
+            {/* Desktop Scroll Progress Hairline + Step Arrows */}
             <div className="hidden items-center gap-3 lg:flex">
               <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-ink-secondary">
                 Scroll to glide
@@ -217,6 +238,24 @@ export function ExperiencesSection({
                   ref={progressRef}
                   className="h-full w-full origin-left scale-x-0 bg-forest transition-transform duration-75"
                 />
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => stepDesktopTrack("prev")}
+                  aria-label="Previous experience card"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/15 bg-ivory text-forest transition-colors hover:bg-forest hover:text-ivory"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepDesktopTrack("next")}
+                  aria-label="Next experience card"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/15 bg-ivory text-forest transition-colors hover:bg-forest hover:text-ivory"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
               </div>
             </div>
           </div>
@@ -344,43 +383,43 @@ export function ExperiencesSection({
           </div>
         </div>
 
-        {/* Desktop Horizontal Track (Unchanged >=1024px) */}
+        {/* Desktop Horizontal Track (>=1024px) */}
         <div
           ref={trackRef}
-          className="hidden lg:flex lg:w-max lg:flex-row lg:gap-10"
+          className="hidden lg:flex lg:w-max lg:flex-row lg:gap-6"
         >
           {EXPERIENCES.map((exp, idx) => (
             <article
               key={exp.id}
-              className={`group flex flex-col justify-between border border-ink/10 bg-ivory p-5 transition-colors hover:border-olive/40 lg:w-[400px] lg:shrink-0 xl:w-[440px] ${
-                idx % 2 === 1 ? "lg:mt-6" : ""
+              className={`group flex flex-col justify-between border border-ink/10 bg-ivory p-3.5 transition-colors hover:border-olive/40 lg:w-[340px] lg:shrink-0 xl:w-[380px] ${
+                idx % 2 === 1 ? "lg:mt-2" : ""
               }`}
             >
               <div>
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-sage/30 lg:aspect-[4/4.3]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-sage/30 lg:aspect-[16/9]">
                   <Image
                     src={exp.image}
                     alt={exp.alt}
                     fill
-                    sizes="440px"
+                    sizes="380px"
                     className="exp-panel-img object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                 </div>
 
-                <div className="mt-5 flex items-baseline justify-between gap-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-clay">
+                <div className="mt-3 flex items-baseline justify-between gap-3">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-clay">
                     {exp.tag}
                   </span>
-                  <span className="font-serif text-xl italic text-ink/40">
+                  <span className="font-serif text-base italic text-ink/40">
                     {exp.number}
                   </span>
                 </div>
 
-                <h3 className="mt-2 font-serif text-2xl font-normal text-forest sm:text-[1.75rem]">
+                <h3 className="mt-1 font-serif text-lg font-normal text-forest xl:text-xl">
                   {exp.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary xl:text-[13px]">
                   {exp.description}
                 </p>
               </div>

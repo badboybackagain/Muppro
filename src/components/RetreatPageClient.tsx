@@ -10,6 +10,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { AboutSection } from "@/components/AboutSection";
+import { ServicesSection } from "@/components/ServicesSection";
 import { SeniorWellnessSection } from "@/components/SeniorWellnessSection";
 import { StaySection } from "@/components/StaySection";
 import { ExperiencesSection } from "@/components/ExperiencesSection";
@@ -66,6 +67,7 @@ export function RetreatPageClient() {
       <main id="main-content">
         <HeroSection onEnquirePreset={handleEnquirePreset} />
         <AboutSection />
+        <ServicesSection onEnquirePreset={handleEnquirePreset} />
         <SeniorWellnessSection onEnquirePreset={handleEnquirePreset} />
         <StaySection onEnquirePreset={handleEnquirePreset} />
         <ExperiencesSection onEnquirePreset={handleEnquirePreset} />

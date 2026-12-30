@@ -41,7 +41,7 @@ export function FaqSection({ onEnquirePreset }: FaqSectionProps) {
     <section
       id="faq"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-ivory py-14 text-ink sm:py-20 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-ivory py-14 text-ink sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">

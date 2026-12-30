@@ -42,9 +42,9 @@ const HERO_SLIDES: HeroSlide[] = [
       "Discover an approach to healthcare rooted in Ayurvedic traditions, individual care and holistic well-being.",
     primaryCta: "Discover Our Philosophy",
     secondaryCta: "Enquire Now",
-    image: RETREAT_IMAGES.heroAyurvedicMedicines.src,
-    alt: RETREAT_IMAGES.heroAyurvedicMedicines.alt,
-    objectPositionClass: "object-[67%_center] sm:object-[64%_center] lg:object-center",
+    image: RETREAT_IMAGES.heroKeralaSanctuary.src,
+    alt: RETREAT_IMAGES.heroKeralaSanctuary.alt,
+    objectPositionClass: "object-[76%_center] sm:object-center",
   },
   {
     id: "philosophy",
@@ -88,12 +88,11 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
   const [hasFocusInside, setHasFocusInside] = useState(false);
   const [isTabHidden, setIsTabHidden] = useState(false);
 
   const prevSlideRef = useRef(0);
-  const isPaused = userPaused || isHovering || hasFocusInside || isTabHidden;
+  const isPaused = userPaused || hasFocusInside || isTabHidden;
 
   // Initial ivory logo curtain + first slide reveal
   useEffect(() => {
@@ -115,7 +114,7 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
       if (curtainRef.current) {
         intro.to(curtainRef.current, {
           yPercent: -100,
-          duration: 0.75,
+          duration: 0.5,
           ease: "expo.inOut",
         });
       }
@@ -126,8 +125,14 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
       if (firstBg) {
         intro.fromTo(
           firstBg,
-          { scale: 1.06 },
-          { scale: 1.0, duration: 1.35, ease: "power2.out" },
+          { scale: 1.09, x: 24 },
+          {
+            scale: 1.0,
+            x: 0,
+            duration: 1.6,
+            ease: "power2.out",
+            clearProps: "x",
+          },
           "-=0.45"
         );
       }
@@ -136,15 +141,15 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
         const items = firstContent.querySelectorAll(".hero-slide-item");
         intro.fromTo(
           items,
-          { y: 18, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.85,
-            stagger: 0.08,
+            duration: 0.9,
+            stagger: 0.09,
             clearProps: "transform",
           },
-          "-=1.0"
+          "-=1.1"
         );
       }
     }, sectionRef);
@@ -194,20 +199,47 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
       return;
     }
 
+    // Prevent overlapping text/bg tweens if slides switch rapidly
+    bgRefs.current.forEach((el, i) => {
+      if (!el) return;
+      gsap.killTweensOf(el);
+      if (i !== prevIdx && i !== activeSlide) gsap.set(el, { opacity: 0 });
+    });
+    contentRefs.current.forEach((el, i) => {
+      if (!el) return;
+      gsap.killTweensOf(el);
+      gsap.killTweensOf(el.querySelectorAll(".hero-slide-item"));
+      if (i !== prevIdx && i !== activeSlide) gsap.set(el, { opacity: 0 });
+    });
+
     const tl = gsap.timeline();
 
     if (prevBg) {
       tl.to(
         prevBg,
-        { opacity: 0, scale: 1.04, duration: 1.05, ease: "power2.inOut" },
+        {
+          opacity: 0,
+          scale: 1.05,
+          x: -24,
+          duration: 1.05,
+          ease: "power2.inOut",
+          clearProps: "x",
+        },
         0
       );
     }
     if (nextBg) {
       tl.fromTo(
         nextBg,
-        { opacity: 0, scale: 1.06 },
-        { opacity: 1, scale: 1.0, duration: 1.15, ease: "power2.out" },
+        { opacity: 0, scale: 1.08, x: 28 },
+        {
+          opacity: 1,
+          scale: 1.0,
+          x: 0,
+          duration: 1.2,
+          ease: "power2.out",
+          clearProps: "x",
+        },
         0
       );
     }
@@ -215,20 +247,20 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
     if (prevContent) {
       tl.to(
         prevContent,
-        { opacity: 0, y: -12, duration: 0.45, ease: "power2.in" },
+        { opacity: 0, y: -14, duration: 0.38, ease: "power2.in" },
         0
       );
     }
 
     if (nextContent) {
       const items = nextContent.querySelectorAll(".hero-slide-item");
-      tl.set(nextContent, { opacity: 1, y: 0 }, 0.32).fromTo(
+      tl.set(nextContent, { opacity: 1, y: 0 }, 0.42).fromTo(
         items,
-        { y: 18, opacity: 0 },
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.78,
+          duration: 0.82,
           stagger: 0.08,
           ease: "power3.out",
           clearProps: "transform",
@@ -334,8 +366,6 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label="MUPPRA Ayurvedic Healthcare and Nature Retreat"
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
       onFocusCapture={() => setHasFocusInside(true)}
       onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
@@ -389,9 +419,10 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
           </div>
         ))}
 
-        {/* Directional dark scrim behind text & bottom bar only — keeps right photography bright & natural */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#161411]/75 via-[#161411]/32 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#161411]/60 via-transparent to-[#161411]/25" />
+        {/* Localized dark scrim behind left text & bottom bar — keeps right photography vibrant */}
+        <div className="absolute inset-0 bg-[#0d1912]/35 lg:bg-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0d1912]/84 via-[#0d1912]/52 via-50% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1912]/55 via-transparent to-[#0d1912]/20" />
       </div>
 
       {/* Balanced Hero Content Stage */}
@@ -418,19 +449,19 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
                 </div>
 
                 {idx === 0 ? (
-                  <h1 className="hero-slide-item font-serif text-[clamp(1.9rem,4.6vw,4.05rem)] font-normal leading-[1.08] tracking-tight text-ivory">
+                  <h1 className="hero-slide-item font-serif text-[clamp(1.85rem,4vw,2.85rem)] font-normal leading-[1.12] tracking-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                     {slide.headingTop}
                     {slide.headingAccent && (
-                      <span className="mt-1 block font-serif italic text-sage">
+                      <span className="mt-1 block font-serif italic text-clay-light">
                         {slide.headingAccent}
                       </span>
                     )}
                   </h1>
                 ) : (
-                  <h2 className="hero-slide-item font-serif text-[clamp(1.9rem,4.6vw,4.05rem)] font-normal leading-[1.08] tracking-tight text-ivory">
+                  <h2 className="hero-slide-item font-serif text-[clamp(1.85rem,4vw,2.85rem)] font-normal leading-[1.12] tracking-tight text-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                     {slide.headingTop}
                     {slide.headingAccent && (
-                      <span className="mt-1 block font-serif italic text-sage">
+                      <span className="mt-1 block font-serif italic text-clay-light">
                         {slide.headingAccent}
                       </span>
                     )}
@@ -438,12 +469,12 @@ export function HeroSection({ onEnquirePreset }: HeroSectionProps) {
                 )}
 
                 {slide.tagline && (
-                  <p className="hero-slide-item mt-2.5 max-w-2xl font-serif text-lg italic text-ivory/95 sm:mt-3.5 sm:text-2xl">
+                  <p className="hero-slide-item mt-2.5 max-w-2xl font-serif text-base italic leading-snug text-ivory/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)] sm:mt-3 sm:text-lg lg:text-xl">
                     {slide.tagline}
                   </p>
                 )}
 
-                <p className="hero-slide-item mt-2.5 max-w-xl text-[15px] font-normal leading-relaxed text-ivory/90 sm:mt-3.5 sm:text-[17px]">
+                <p className="hero-slide-item mt-2 max-w-xl text-[15px] font-normal leading-relaxed text-ivory/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] sm:mt-2.5 sm:text-base">
                   {slide.description}
                 </p>
 
